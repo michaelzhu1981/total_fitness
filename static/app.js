@@ -3,6 +3,7 @@ import { unlocked } from './trophies.js'
 import { api, startSession, logout } from './auth.js'
 import { avatar, avatarEditor, setupAvatar } from './avatar.js'
 import { icon as I } from './icons.js'
+import { sortableRows } from './sortable.js'
 import {
   pad,
   iso,
@@ -739,13 +740,19 @@ function editor(id, source) {
     true,
   )
   editRows()
+  sortableRows($('#rows'), dialog, moveExercise)
+}
+function moveExercise(from, to) {
+  const [item] = draft.items.splice(from, 1)
+  draft.items.splice(to, 0, item)
+  editRows()
 }
 function editRows() {
   $('#rows').innerHTML =
     draft.items
       .map(
         (item, j) => `<div class="editrow" data-idx="${j}">
-    <b>${esc(catalog[item.id].name)}</b>${number('sets', item.sets, maxSets)}${number('reps', item.reps, 200)}
+    <b class="exercise-name">${draft.items.length > 1 ? I('grip', 18) : ''}${esc(catalog[item.id].name)}</b>${number('sets', item.sets, maxSets)}${number('reps', item.reps, 200)}
     ${j ? icon('raise:' + j, 'up', '上移', 'plain', 16) : '<span></span>'}${icon('remove:' + j, 'x', '移除动作', 'plain', 16)}
   </div>`,
       )
@@ -960,8 +967,7 @@ document.addEventListener('click', (e) => {
       break
     }
     case 'raise':
-      ;[draft.items[id - 1], draft.items[id]] = [draft.items[id], draft.items[id - 1]]
-      editRows()
+      moveExercise(id, id - 1)
       break
     case 'remove':
       draft.items.splice(id, 1)

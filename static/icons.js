@@ -14,6 +14,7 @@ const paths = {
   right: 'm9 5 7 7-7 7',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   up: 'm6 15 6-6 6 6',
+  grip: 'M8 5h.1M16 5h.1M8 12h.1M16 12h.1M8 19h.1M16 19h.1',
   clock: 'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 6v6l4 2',
   fire: 'M13 2c0 5-6 6-5 12-2-1-2-3-2-4-6 7 1 12 6 12 9 0 11-10 5-15 1 4-1 5-1 5 1-5-1-8-3-10Z',
   bars: 'M4 20v-5h3v5zm7 0V9h3v11zm7 0V4h3v16z',
@@ -32,5 +33,5 @@ const paths = {
 }
 export function icon(name, size = 20) {
   const fill = ['play', 'pause', 'fire', 'bars'].includes(name)
-  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${name === 'more' ? 4 : name === 'dumbbell' ? 2.1 : fill ? 1.2 : 1.85}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
+  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${name === 'more' || name === 'grip' ? 4 : name === 'dumbbell' ? 2.1 : fill ? 1.2 : 1.85}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
 }

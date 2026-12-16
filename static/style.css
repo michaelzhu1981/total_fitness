@@ -1073,6 +1073,43 @@ textarea {
 .editrow small:not(:first-child) {
   text-align: center;
 }
+#rows {
+  display: grid;
+  position: relative;
+  gap: 8px;
+}
+#rows .editrow {
+  margin: 0;
+}
+.exercise-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  overflow-wrap: anywhere;
+}
+.exercise-name:has(svg) {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.exercise-name svg {
+  color: var(--muted);
+}
+.exercise-name:hover svg,
+.dragging .exercise-name svg {
+  color: var(--accent);
+}
+#rows .dragging {
+  z-index: 1;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px white, 0 0 0 5px var(--accent), 0 6px 18px #10121626;
+}
+#rows:has(.dragging) .exercise-name {
+  cursor: grabbing;
+}
 .plain {
   height: 34px;
 }
