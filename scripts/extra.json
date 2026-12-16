@@ -1,0 +1,746 @@
+[
+  {
+    "id": 51,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/seated-barbell-wrist-curl.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 76,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/close-grip-bench-press.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 146,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/45-degree-leg-press-calf-raise.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 204,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/incline-dumbbell-curl.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 268,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/good-mornings.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 301,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/hyperextension.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 376,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/lying-floor-leg-raise.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 493,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/reverse-grip-barbell-curl.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 627,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/stiff-leg-deadlift.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 636,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/superman.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 822,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/bent-over-low-pulley-rear-delt-fly.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 910,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/nordic-hamstring-curl.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 1648,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/weighted-crunch.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 1695,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/wide-grip-pull-up.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 1950,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/it-band-foam-rolling.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 1956,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/fire-hydrant-circles.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": 1669,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Jumping_Jacks-GcfADxQr0kI.webm",
+    "author": "Paul Sandburg Fitness",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "frame": 14
+  },
+  {
+    "id": 9,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/2006/DOD_107837833/DOD_107837833-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/754731/kettlebell-swing",
+    "segment": [
+      0.0,
+      19.9
+    ],
+    "frame": 14.2
+  },
+  {
+    "id": 57,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104840691/DOD_104840691-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551361/bear-crawl",
+    "segment": [
+      12.0,
+      31.5
+    ],
+    "frame": 11.0
+  },
+  {
+    "id": 132,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/2005/DOD_107821132/DOD_107821132-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/753244/burpee",
+    "segment": [
+      0.0,
+      11.0
+    ],
+    "frame": 7.7
+  },
+  {
+    "id": 167,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106210954/DOD_106210954-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/639889/abdominal-crunch",
+    "segment": [
+      0.0,
+      9.8
+    ],
+    "frame": 5.5,
+    "view": "lower"
+  },
+  {
+    "id": 235,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106211187/DOD_106211187-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/639942/flutter-kicks",
+    "segment": [
+      1.0,
+      10.5
+    ],
+    "frame": 5.0,
+    "view": "lower"
+  },
+  {
+    "id": 458,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215226/DOD_106215226-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640237/plank",
+    "segment": [
+      0.0,
+      11.9
+    ],
+    "frame": 6.0,
+    "view": "lower"
+  },
+  {
+    "id": 580,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215246/DOD_106215246-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640254/side-plank",
+    "segment": [
+      0.0,
+      11.3
+    ],
+    "frame": 6.0,
+    "view": "lower"
+  },
+  {
+    "id": 674,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1907/DOD_106974689/DOD_106974689-640x480-922k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/694415/trx-mid-row",
+    "segment": [
+      0.0,
+      12.5
+    ],
+    "frame": 7.5,
+    "view": "wide"
+  },
+  {
+    "id": 683,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1906/DOD_106947803/DOD_106947803.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/692525/power-clean",
+    "segment": [
+      0.0,
+      24.6
+    ],
+    "frame": 17.6,
+    "view": "wide"
+  },
+  {
+    "id": 958,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215263/DOD_106215263-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640262/trx-bicep-curls",
+    "segment": [
+      6.0,
+      18.0
+    ],
+    "frame": 2.5,
+    "view": "upper"
+  },
+  {
+    "id": 976,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215218/DOD_106215218-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640229/med-ball-v-up",
+    "segment": [
+      0.0,
+      12.6
+    ],
+    "frame": 6.5,
+    "view": "lower"
+  },
+  {
+    "id": 984,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849799/DOD_104849799-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551832/stationary-forward-lunge",
+    "segment": [
+      12.5,
+      25.0
+    ],
+    "frame": 3.9
+  },
+  {
+    "id": 986,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1905/DOD_106712467/DOD_106712467-640x480-922k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/677362/lateral-lunge",
+    "segment": [
+      7.6,
+      10.6
+    ],
+    "frame": 1.65,
+    "view": "wide"
+  },
+  {
+    "id": 987,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1905/DOD_106712467/DOD_106712467-640x480-922k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/677362/lateral-lunge",
+    "segment": [
+      4.1,
+      7.6
+    ],
+    "frame": 1.8,
+    "view": "wide"
+  },
+  {
+    "id": 996,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1710/DOD_104966777/DOD_104966777-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/558587/mountain-climbers",
+    "segment": [
+      7.5,
+      21.6
+    ],
+    "frame": 7.2
+  },
+  {
+    "id": 999,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849830/DOD_104849830-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551833/stationary-reverse-lunge",
+    "segment": [
+      10.0,
+      24.8
+    ],
+    "frame": 5.8
+  },
+  {
+    "id": 1089,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1906/DOD_106947745/DOD_106947745-640x480-922k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/692500/med-ball-russian-twist",
+    "segment": [
+      0.0,
+      9.9
+    ],
+    "frame": 6.4,
+    "view": "wide"
+  },
+  {
+    "id": 1093,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/2011/DOD_108069289/DOD_108069289-1024x576-1769k.mp4",
+    "author": "Douglas Bedford, Navy Personnel Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/773313/us-navy-rowing-machine-cfl-acfl-training-official",
+    "segment": [
+      223.0,
+      242.0
+    ],
+    "frame": 4.5
+  },
+  {
+    "id": 1193,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106223258/DOD_106223258-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640994/russian-twist",
+    "segment": [
+      0.0,
+      12.7
+    ],
+    "frame": 6.0,
+    "view": "lower"
+  },
+  {
+    "id": 1198,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215252/DOD_106215252-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640257/smith-machine-inverted-row",
+    "segment": [
+      3.5,
+      18.0
+    ],
+    "frame": 8.0,
+    "view": "upper"
+  },
+  {
+    "id": 1211,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1708/DOD_104811530/DOD_104811530-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/548720/dumbbell-single-leg-deadlift",
+    "segment": [
+      18.5,
+      40.5
+    ],
+    "frame": 17.0
+  },
+  {
+    "id": 1259,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106233664/DOD_106233664-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/642049/trx-oblique-crunch",
+    "segment": [
+      0.0,
+      10.0
+    ],
+    "frame": 4.0,
+    "view": "upper"
+  },
+  {
+    "id": 1266,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215398/DOD_106215398-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640286/trx-tricep-press",
+    "segment": [
+      7.0,
+      23.0
+    ],
+    "frame": 8.0,
+    "view": "upper"
+  },
+  {
+    "id": 1312,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104808637/DOD_104808637-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/548443/body-weight-squat",
+    "segment": [
+      16.0,
+      29.4
+    ],
+    "frame": 2.0
+  },
+  {
+    "id": 1366,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1708/DOD_104811547/DOD_104811547-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/548725/dumbbell-split-squat",
+    "segment": [
+      15,
+      32
+    ],
+    "frame": 4.5
+  },
+  {
+    "id": 1373,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104829403/DOD_104829403-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/550429/box-jump",
+    "segment": [
+      21,
+      33.5
+    ],
+    "frame": 2.45
+  },
+  {
+    "id": 1395,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104840801/DOD_104840801-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551381/frontal-leg-swing",
+    "segment": [
+      10.5,
+      26.0
+    ],
+    "frame": 6.0
+  },
+  {
+    "id": 1411,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215220/DOD_106215220-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640231/oblique-heel-touch",
+    "segment": [
+      6.4,
+      11.3
+    ],
+    "frame": 2,
+    "view": "lower"
+  },
+  {
+    "id": 1440,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106211134/DOD_106211134-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/639925/barbell-push-press",
+    "segment": [
+      6.0,
+      20.0
+    ],
+    "frame": 5.0,
+    "view": "upper"
+  },
+  {
+    "id": 1452,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/2005/DOD_107833950/DOD_107833950-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/754447/supine-knee-chest-stretch",
+    "segment": [
+      0.0,
+      17.9
+    ],
+    "frame": 11.0
+  },
+  {
+    "id": 1525,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106191242/DOD_106191242-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/638228/med-ball-slam",
+    "segment": [
+      0.0,
+      12.8
+    ],
+    "frame": 6.0,
+    "view": "upper"
+  },
+  {
+    "id": 1551,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106191274/DOD_106191274-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/638236/pushups",
+    "segment": [
+      3.2,
+      15.0
+    ],
+    "frame": 4.0,
+    "view": "upper"
+  },
+  {
+    "id": 1670,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849745/DOD_104849745-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551823/sagittal-leg-swing",
+    "segment": [
+      17.9,
+      26.5
+    ],
+    "frame": 4.5
+  },
+  {
+    "id": 1700,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106211142/DOD_106211142-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/639927/barbell-romanian-deadlift",
+    "segment": [
+      6.0,
+      25.0
+    ],
+    "frame": 7.6,
+    "view": "upper"
+  },
+  {
+    "id": 1779,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106223239/DOD_106223239-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640981/landmine-rotation",
+    "segment": [
+      4.4,
+      22.0
+    ],
+    "frame": 5.5,
+    "view": "upper"
+  },
+  {
+    "id": 1829,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104837367/DOD_104837367-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551133/landmine-thrust",
+    "segment": [
+      19.5,
+      39.2
+    ],
+    "frame": 10.6
+  },
+  {
+    "id": 1830,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104816408/DOD_104816408-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/549287/barbell-reverse-lunge",
+    "segment": [
+      12,
+      28.8
+    ],
+    "frame": 2.5
+  },
+  {
+    "id": 1862,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1905/DOD_106712458/DOD_106712458-640x480-922k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/677358/hip-circles",
+    "segment": [
+      0.0,
+      13.0
+    ],
+    "frame": 6.0,
+    "view": "wide"
+  },
+  {
+    "id": 1867,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104837385/DOD_104837385-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551136/pvc-half-kneeling-hip-flexor",
+    "segment": [
+      12.0,
+      34.0
+    ],
+    "frame": 9.0
+  },
+  {
+    "id": 1869,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1907/DOD_107054990/DOD_107054990.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/699170/glute-stretch",
+    "segment": [
+      4.0,
+      32.0
+    ],
+    "frame": 6.0,
+    "view": "wide"
+  },
+  {
+    "id": 1873,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1907/DOD_107054995/DOD_107054995.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/699175/quad-stretch",
+    "segment": [
+      3.6,
+      22.7
+    ],
+    "frame": 6.0,
+    "view": "wide"
+  },
+  {
+    "id": 1903,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849907/DOD_104849907-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551862/walking-lunge",
+    "segment": [
+      15.5,
+      35.8
+    ],
+    "frame": 12.4
+  },
+  {
+    "id": 2529,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106173382/DOD_106173382-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/636850/clap-chest-pushups",
+    "segment": [
+      8.8,
+      17.0
+    ],
+    "frame": 2.4,
+    "view": "lower"
+  },
+  {
+    "id": 2685,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1907/DOD_107054996/DOD_107054996.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/699176/shoulder-stretch",
+    "segment": [
+      4.0,
+      20.0
+    ],
+    "frame": 3.0,
+    "view": "wide"
+  },
+  {
+    "id": 2689,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215399/DOD_106215399-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640287/v-ups",
+    "segment": [
+      0.0,
+      12.3
+    ],
+    "frame": 2.5,
+    "view": "lower"
+  },
+  {
+    "id": 94,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Video_of_EZ_Bar_Curl_and_Straight_Bar_Curl.webm",
+    "author": "Colossus Fitness · EZ Bar Curl vs Straight Bar Curl: Which One Should I Do?",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "segment": [
+      42.85,
+      49.75
+    ],
+    "frame": 3.4
+  }
+]

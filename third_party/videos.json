@@ -1,0 +1,1818 @@
+[
+  {
+    "id": 9,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/2006/DOD_107837833/DOD_107837833-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/754731/kettlebell-swing",
+    "segment": [
+      0.0,
+      19.9
+    ],
+    "frame": 14.2,
+    "seconds": 19.92,
+    "sha256": "6185133becadd91a89347e9aebb627113799c169f401e33ff40e6bd39f0ae737"
+  },
+  {
+    "id": 12,
+    "source": "https://wger.de/media/exercise-video/12/a79a9c84-d84f-4152-a8f1-8c524343f0c3.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 20.88,
+    "frame": 8.77,
+    "sha256": "dafc24a27ace9a2f20ac8a1d0813a41283dd68acd79015fc8a051f905f33c7e7"
+  },
+  {
+    "id": 46,
+    "source": "https://wger.de/media/exercise-video/46/2c48bf6f-e1ba-406c-9a5e-48707abcf4c5.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 8.08,
+    "frame": 3.39,
+    "sha256": "ff0bbc6050a190555d8148d6eadbbc31d3112ded96a77ac3a658d3646df6fe7c"
+  },
+  {
+    "id": 51,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/seated-barbell-wrist-curl.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "1197eb3cacb7f7108de6f712de1c0cb18fd9757fcc4f1c129ba973826dcd5e81"
+  },
+  {
+    "id": 57,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104840691/DOD_104840691-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551361/bear-crawl",
+    "segment": [
+      12.0,
+      31.5
+    ],
+    "frame": 11.0,
+    "seconds": 19.52,
+    "sha256": "b7ddb677874bc250dc73e0da52323a7a5440274e9e9daf2f5645fe1cd1428c8a"
+  },
+  {
+    "id": 73,
+    "source": "https://wger.de/media/exercise-video/73/47859f3d-7cba-4faf-8ce5-62508fa97e20.MP4",
+    "seconds": 24.32,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 19,
+    "sha256": "62547fc0efa9adbf28984646a70da86f58a7c8f2d768727d506492dd44ff53e3"
+  },
+  {
+    "id": 75,
+    "source": "https://wger.de/media/exercise-video/75/9b11376f-ba10-4e74-b43d-fd22a077e960.mp4",
+    "seconds": 14.12,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "1a43e35b950f62509311aefbf305934fda9d8dbdf5a2b9f5d7a8155abe8cad69"
+  },
+  {
+    "id": 76,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/close-grip-bench-press.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "d3264c980a998895f891a989acdd353a983b06c0bc0a7ae2632c5b83d2c4fbbb"
+  },
+  {
+    "id": 81,
+    "source": "https://wger.de/media/exercise-video/81/e77555c7-8165-44c9-904d-2007471d8232.mp4",
+    "seconds": 22.56,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 12,
+    "sha256": "23d8644beac053198b620a005faf22846b29962003594380e4d62c582a202222"
+  },
+  {
+    "id": 82,
+    "source": "https://wger.de/media/exercise-video/82/9f73d70f-3a98-4217-8721-1497b033e224.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 6.36,
+    "frame": 2.67,
+    "sha256": "7bceb952c28110653350e9bfdb13f877cba0241f774ad8ace5d872c2dcd47e5c"
+  },
+  {
+    "id": 83,
+    "source": "https://wger.de/media/exercise-video/83/3719fa1a-33f3-44f8-a521-44f26731f7cf.mp4",
+    "seconds": 15.16,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "9a1ba30581bd0c6c529006e05668e1a90538c26910198b22bb1818e7b1a5c22b"
+  },
+  {
+    "id": 91,
+    "source": "https://wger.de/media/exercise-video/91/116bd377-03f1-4cbb-b766-0e7b71fedc77.mp4",
+    "seconds": 11.24,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "c54406b706c5d5199d537d79e20dd7c08920a36e48b4b878fdcba152a2f31439"
+  },
+  {
+    "id": 92,
+    "source": "https://wger.de/media/exercise-video/92/4b2bd6aa-6104-48c1-a7db-4a333dc2aff0.mp4",
+    "seconds": 10.92,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "8218da20327230e0e7a87cf7a251226584865888eb640aaf7945d31af4548f04"
+  },
+  {
+    "id": 94,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Video_of_EZ_Bar_Curl_and_Straight_Bar_Curl.webm",
+    "author": "Colossus Fitness · EZ Bar Curl vs Straight Bar Curl: Which One Should I Do?",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "segment": [
+      42.85,
+      49.75
+    ],
+    "frame": 3.4,
+    "seconds": 6.88,
+    "sha256": "dd0873604151983790c94600298826468546eddfc050faa5fe5c739bef1ebc41"
+  },
+  {
+    "id": 95,
+    "source": "https://wger.de/media/exercise-video/95/8294680f-3e56-4947-af14-9d66645dd8e2.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 10.72,
+    "frame": 4.5,
+    "sha256": "4a5a4c3cfd91c8ba509a65f1353bf99b13117129eae8cb55736f3846bac319af"
+  },
+  {
+    "id": 132,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/2005/DOD_107821132/DOD_107821132-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/753244/burpee",
+    "segment": [
+      0.0,
+      11.0
+    ],
+    "frame": 7.7,
+    "seconds": 11.0,
+    "sha256": "5ed3758080afad12cd416e1baac020446b3ebf94206d4a97a6f615c243161129"
+  },
+  {
+    "id": 146,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/45-degree-leg-press-calf-raise.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "6e54fa16e43b4f9272dca3674355c3e4289ed51b32d1974141d61575c04707eb"
+  },
+  {
+    "id": 161,
+    "source": "https://wger.de/media/exercise-video/161/3d9b72f6-22da-49f1-93eb-3d09ba7070e4.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 12.92,
+    "frame": 5.43,
+    "sha256": "7f256a7f1a63278785cb3442376b71d7d312db3c4db4054543ca685d8365bdcb"
+  },
+  {
+    "id": 167,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106210954/DOD_106210954-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/639889/abdominal-crunch",
+    "segment": [
+      0.0,
+      9.8
+    ],
+    "frame": 5.5,
+    "view": "lower",
+    "seconds": 9.8,
+    "sha256": "00f47aed65fbfca17e1478e5b9781f3bbfbcd8a78de67c57521fd27dc7fc2a31"
+  },
+  {
+    "id": 184,
+    "source": "https://wger.de/media/exercise-video/184/264851ae-0fa3-4ff8-9f55-4208c7fe1f2d.mp4",
+    "seconds": 19.8,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "4bdc974440df2cd7ba919a339ec07184762b0f24e00ae54ee664461618d037b2"
+  },
+  {
+    "id": 194,
+    "source": "https://wger.de/media/exercise-video/194/7bd969ea-a602-420b-ab92-607388f2f91b.mp4",
+    "seconds": 10.12,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "6b1843617cee0cbc06712de2dbba85373409da0aa640b4c583345a30ce791e19"
+  },
+  {
+    "id": 204,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/incline-dumbbell-curl.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "df1b9e95fa188c059235aa44793b2e3119f96e5196f39b922a88b4dd1959e3bf"
+  },
+  {
+    "id": 205,
+    "source": "https://wger.de/media/exercise-video/205/93b5f6bd-bddc-4a47-9a7c-f1be45c52b1c.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 17.92,
+    "frame": 7.53,
+    "sha256": "5a1eb62d8f09e5a129bd6041ccd955d4b01e93fe9082ae718384633302821a42"
+  },
+  {
+    "id": 206,
+    "source": "https://wger.de/media/exercise-video/206/bbf28534-6771-4bb3-934a-e8a7cb7961b8.mp4",
+    "seconds": 14.32,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 10,
+    "sha256": "bb4add0bc0abf5da5dfdd7329367be8329f015357f991a2c7d3668951031d47c"
+  },
+  {
+    "id": 211,
+    "source": "https://wger.de/media/exercise-video/211/12fa59a1-5578-4b5c-bb23-f71bc98afa09.MP4",
+    "seconds": 16.96,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "6e26ce1836c8621b2d548aa9f916eac36d7df10ca77d1c354bfd97b4a015c959"
+  },
+  {
+    "id": 222,
+    "source": "https://wger.de/media/exercise-video/222/8cce1853-e034-4953-8c41-0ba52b4442e7.mp4",
+    "seconds": 8.72,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "8e933766feb813d3cf004112d0be686a8b3c3189e4a777e0f88b0d38f26775bb"
+  },
+  {
+    "id": 235,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106211187/DOD_106211187-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/639942/flutter-kicks",
+    "segment": [
+      1.0,
+      10.5
+    ],
+    "frame": 5.0,
+    "view": "lower",
+    "seconds": 9.52,
+    "sha256": "b1c00a5bfaf5602d46592d64ef96697fea0efde5d1146b4d30a8799b8e5c2d5a"
+  },
+  {
+    "id": 238,
+    "source": "https://wger.de/media/exercise-video/238/8b5935a2-0cfb-4579-9e8f-40b6218d1d25.MP4",
+    "seconds": 45.88,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "3cedffb22db778fc19c3ae5dd153f395d776fbad35a4e5f7f6b197a6cb276f88"
+  },
+  {
+    "id": 245,
+    "source": "https://wger.de/media/exercise-video/245/dc3e5939-7f95-44a1-8329-a62941d04a84.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 12.72,
+    "frame": 5.34,
+    "sha256": "8c811520d47369d8d8f82e71cd0ac5a6bb34440617b9df0ee9dc55bf6b4ac0fa"
+  },
+  {
+    "id": 246,
+    "source": "https://wger.de/media/exercise-video/246/0f5dd0d2-6c1e-4482-bdd5-6d4532e2e64d.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 10.88,
+    "frame": 4.57,
+    "sha256": "e69e313090e4e39815896b268e98a31d3b5b9d602e28df2bd75b5fc1a2c1a05a"
+  },
+  {
+    "id": 256,
+    "source": "https://wger.de/media/exercise-video/256/c45375e3-e0a6-4d1b-ac0d-0364c97e399f.mp4",
+    "seconds": 8.36,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 7,
+    "sha256": "2b0a3fdca17783c70fd477655ca2a0485dcd4752dba12f6ca8fab5adc491c4ad"
+  },
+  {
+    "id": 257,
+    "source": "https://wger.de/media/exercise-video/257/2a94a916-5508-41d7-8a6f-d98baf3f085e.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 8.24,
+    "frame": 3.46,
+    "sha256": "3553a97a348db2d68874d69ea4eefb3887723487213457cc9f78ace33460c7a8"
+  },
+  {
+    "id": 268,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/good-mornings.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "907685a35ca1df9fa5a2829d4e547aef3eac6bff2914c566cf8bdc13a0a3a10e"
+  },
+  {
+    "id": 272,
+    "source": "https://wger.de/media/exercise-video/272/90caa959-13da-4620-94cb-d99212158bb8.mp4",
+    "seconds": 10.36,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "ec8813b111991b525ec9fc57b9c77f39c791ec590172ee74103fcf71ba5587d0"
+  },
+  {
+    "id": 275,
+    "source": "https://wger.de/media/exercise-video/275/aa8b1e86-f7ab-45c1-8bc7-19275b47cacb.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 7.64,
+    "frame": 3.21,
+    "sha256": "d55b86c6a77568d731a67f31dc559ec0bcbc124acac26819fe6f060677bc8cb5"
+  },
+  {
+    "id": 294,
+    "source": "https://wger.de/media/exercise-video/294/c6cf78b8-25b8-4afe-854b-6d29af10fcc9.mp4",
+    "seconds": 26.12,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "40701b868f1bb228179f39881ff6a95857004cef4d8f7407727afc112a6385d7"
+  },
+  {
+    "id": 301,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/hyperextension.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "8d4adeffb8d5f00904fdc0577d5bf0216d68d9bef01dfa87649616f591390e7e"
+  },
+  {
+    "id": 341,
+    "source": "https://wger.de/media/exercise-video/341/cef007d0-38a1-4534-a7f9-bed5309e0c95.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 11.96,
+    "frame": 5.02,
+    "sha256": "eb13381922db91975c5492b6aa46231ed8bd763bfc09fcbdeb41a5411088e74e"
+  },
+  {
+    "id": 348,
+    "source": "https://wger.de/media/exercise-video/348/db747ec0-6f38-4735-a0e4-5e5048a7536c.mp4",
+    "seconds": 18.24,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 3,
+    "sha256": "bd112a0dcd0c1268093f8abfd7b2758a4f4e9c59f78c719fa299177429c2694c"
+  },
+  {
+    "id": 349,
+    "source": "https://wger.de/media/exercise-video/349/c4f0a4e3-fac5-427e-952e-32f68f759730.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 13.2,
+    "frame": 5.54,
+    "sha256": "b966edde27cba499b5c26a597a9c760dafa18b2d371f6df82aabf99e8c646999"
+  },
+  {
+    "id": 355,
+    "source": "https://wger.de/media/exercise-video/355/f4e760e3-bc34-4aa1-a1b4-650a07338377.mp4",
+    "seconds": 19.16,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 4,
+    "sha256": "555beb429ea94822a000dc4bfe8374f8993a501c28af565c3ab0c92a21912c24"
+  },
+  {
+    "id": 365,
+    "source": "https://wger.de/media/exercise-video/365/61c8c988-2a61-4254-b992-52f68b822eff.mp4",
+    "seconds": 15.08,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "3068cbefbdd443a84923f0aff0a774f5541cab6e826f17cb2a4c743fe2c1ea7f"
+  },
+  {
+    "id": 366,
+    "source": "https://wger.de/media/exercise-video/366/b230ec0b-1c08-4578-9d27-7e7fd5ff6392.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 24.92,
+    "frame": 10.47,
+    "sha256": "0cbbbc5ff26eb2d0d5b5006a224fda1b80729ab270d611bcb0269113ca305108"
+  },
+  {
+    "id": 367,
+    "source": "https://wger.de/media/exercise-video/367/514f8af8-876e-43c5-9b44-54c984d94f88.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 14.92,
+    "frame": 6.27,
+    "sha256": "1d14abc37c0cbd98ed5ae3dc2194fefc76a1f29d1af4b82ffb9d15074d2eee13"
+  },
+  {
+    "id": 371,
+    "source": "https://wger.de/media/exercise-video/371/ead7ed04-41e9-46f2-86c4-72694229ba72.mp4",
+    "seconds": 17.64,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "8d2beab29e62d86d5673b1375f8ed9876b5ad6ad7a1d1f678f6543a8dfe9c1b2"
+  },
+  {
+    "id": 374,
+    "source": "https://wger.de/media/exercise-video/374/4f1ab810-83fd-44c7-9587-71b569781102.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 21.52,
+    "frame": 9.04,
+    "sha256": "3b3a97fca001753eb7234b5cae073bc86e85973cb9680cf32a07f6ce454a423c"
+  },
+  {
+    "id": 375,
+    "source": "https://wger.de/media/exercise-video/375/042c0c50-5186-439f-acd7-653880231508.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 32.4,
+    "frame": 13.61,
+    "sha256": "cd1bc8ce93e0cb76fcfc4cbb598b93e08343cb1d82227112d07cb7096b66ce77"
+  },
+  {
+    "id": 376,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/lying-floor-leg-raise.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "499ec80f899fbc8bc43f8018a4b432fadca22694e9f945689ecea3cf4353ed81"
+  },
+  {
+    "id": 379,
+    "source": "https://wger.de/media/exercise-video/379/8de493cd-9bed-4791-8260-1a11485452a0.mp4",
+    "author": "gustavo5",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 4.0,
+    "frame": 1.68,
+    "sha256": "6b5d1a21390836c990ff6f6518aa63e23a588f96ea1b227f2d555320f7d279f3"
+  },
+  {
+    "id": 380,
+    "source": "https://wger.de/media/exercise-video/380/ecf00a6d-4f92-4ee6-88eb-dbc4ba613120.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 6.8,
+    "frame": 2.86,
+    "sha256": "83280d5e62911198a26d2059ae20015ab1350e29a67d5d9e2b39fd34d197088f"
+  },
+  {
+    "id": 448,
+    "source": "https://wger.de/media/exercise-video/448/00aeec11-15ff-4ce0-a880-b0f411632987.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 14.52,
+    "frame": 6.1,
+    "sha256": "d997fbef7b797f54c37881234d9b74b9bec6281130474d970140babe98803657"
+  },
+  {
+    "id": 458,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215226/DOD_106215226-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640237/plank",
+    "segment": [
+      0.0,
+      11.9
+    ],
+    "frame": 6.0,
+    "view": "lower",
+    "seconds": 11.92,
+    "sha256": "abc6ff50b5a52b21d11515137d01b4ec39a2d89715690f137ba253774020e62e"
+  },
+  {
+    "id": 465,
+    "source": "https://wger.de/media/exercise-video/465/be212721-5167-4a2f-9a16-70d8a8c5aec7.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 16.2,
+    "frame": 6.8,
+    "sha256": "6a111db85fd5a5846ca39d2eef19e867b30f4306b63dd323c62fcdcf9fa8bd00"
+  },
+  {
+    "id": 475,
+    "source": "https://wger.de/media/exercise-video/475/11ab2a25-ca6b-481f-9161-1043c17e2534.mp4",
+    "seconds": 18.76,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "15bb4294fb5edfcb92014b76843733ea664ef3d518215bf7bd4c2a5f5ac801c7"
+  },
+  {
+    "id": 477,
+    "source": "https://wger.de/media/exercise-video/477/ad0da0a4-fe77-4c21-ba44-abb85a603f5f.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 18.76,
+    "frame": 7.88,
+    "sha256": "15bb4294fb5edfcb92014b76843733ea664ef3d518215bf7bd4c2a5f5ac801c7"
+  },
+  {
+    "id": 493,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/reverse-grip-barbell-curl.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "4097a20fb2f5fe269118b9670e312b86fbc13a87d414f577a6fa6146f26895b9"
+  },
+  {
+    "id": 507,
+    "source": "https://wger.de/media/exercise-video/507/b683ff23-5eb7-4631-bd82-12ca7cd61165.mp4",
+    "seconds": 13.0,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "5a480e2f4415ae78dc757d4e112294a906ab3d342ee9144f7b9ce65b47107bc6"
+  },
+  {
+    "id": 512,
+    "source": "https://wger.de/media/exercise-video/512/ab5212dc-7bd7-499e-9cc1-c6449948fe1b.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 10.48,
+    "frame": 4.4,
+    "sha256": "d1116077b310751c935e97e16277109a3c33c3199f92c3990bdf09ec7616ed6e"
+  },
+  {
+    "id": 537,
+    "source": "https://wger.de/media/exercise-video/537/e8987644-a057-43e4-a404-b9794dfe23ad.mp4",
+    "seconds": 27.44,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "a5f8ffeadaec9acabd25d9cd3d1aa59f0cfc923fed1262f2859343d84a6897ed"
+  },
+  {
+    "id": 538,
+    "source": "https://wger.de/media/exercise-video/538/1add5513-4c51-49d1-affe-e8ccfc6a4526.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 19.88,
+    "frame": 8.35,
+    "sha256": "726a7320d118de17a63b960e86aa22a4ca960e9ae4a7d334577a72e751245a87"
+  },
+  {
+    "id": 543,
+    "source": "https://wger.de/media/exercise-video/543/73d2d156-0e3d-4a2b-8849-a3365863e83a.mp4",
+    "seconds": 12.28,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "4b309cc8776527e5f3765adee943a2b8c723cc53873f5571f2e9ed151de5378d"
+  },
+  {
+    "id": 566,
+    "source": "https://wger.de/media/exercise-video/566/7e0d9484-1226-486c-9c57-990fac0e258a.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 10.92,
+    "frame": 4.59,
+    "sha256": "2824ff71c0438939301bf159e3e695a8be0ea98bdba55eef78fd614e816b555b"
+  },
+  {
+    "id": 567,
+    "source": "https://wger.de/media/exercise-video/567/f8d771f9-492f-4743-a45d-747a3ef735ae.mp4",
+    "seconds": 6.48,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 3,
+    "sha256": "78f921c54ad4289e06b2def624c78e0676816ed25a711b79181dcc0c303d274c"
+  },
+  {
+    "id": 570,
+    "source": "https://wger.de/media/exercise-video/570/d79897e2-4593-4e50-8e8f-eb43a692c123.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 10.76,
+    "frame": 4.52,
+    "sha256": "1cec029bc3af85da653f0107d2bb200a411154f78a78c33f81a227c6999c33f7"
+  },
+  {
+    "id": 572,
+    "source": "https://wger.de/media/exercise-video/572/06aa0297-4619-45d5-bc25-90cce4979d1a.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 9.36,
+    "frame": 3.93,
+    "sha256": "eba2ecf8e3c7ae61abe228f62296635b6ed840c34991ca5306b5e5c001698e6c"
+  },
+  {
+    "id": 575,
+    "source": "https://wger.de/media/exercise-video/575/412b58c0-b11a-4f05-9a3b-f57076ad3082.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 11.0,
+    "frame": 4.62,
+    "sha256": "8432ec37622b780024cba7ef64266656b3e54d368aa4ca5168e5c64a77d67a8d"
+  },
+  {
+    "id": 580,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215246/DOD_106215246-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640254/side-plank",
+    "segment": [
+      0.0,
+      11.3
+    ],
+    "frame": 6.0,
+    "view": "lower",
+    "seconds": 11.32,
+    "sha256": "cbd86a003230ca215698c6da8c35577bfad6a3d4fe6873df592be1c084e351ed"
+  },
+  {
+    "id": 584,
+    "source": "https://wger.de/media/exercise-video/584/b9e771b9-0a63-4157-9aa2-6c3ccbeccfc3.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 8.64,
+    "frame": 3.63,
+    "sha256": "61af393b3d1d174256e0229a12641db952f37c0a27941a3d14ad887242a8e06d"
+  },
+  {
+    "id": 590,
+    "source": "https://wger.de/media/exercise-video/590/aced4d22-1d08-49a0-90e8-09b2c07b7f00.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 20.72,
+    "frame": 8.7,
+    "sha256": "4a32224ce33bb58390635262660b648cb75a2119e199ef7a4dd74db75762c0c1"
+  },
+  {
+    "id": 615,
+    "source": "https://wger.de/media/exercise-video/615/341081aa-218d-4011-8e71-fe3ffde3a20e.mp4",
+    "seconds": 22.0,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "ee5bc810c9a79407e7e9c59349531f0a54b77fd818a4edf39d674ad2118b9e49"
+  },
+  {
+    "id": 622,
+    "source": "https://wger.de/media/exercise-video/622/53776e4d-a2f3-4042-b3c1-b0f2be2d99af.mp4",
+    "seconds": 16.8,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "e5394e3b6712691ea370a4c76049e50d4cba7672e903075701a31bdaab8b755f"
+  },
+  {
+    "id": 627,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/stiff-leg-deadlift.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "4fa0c2504d122a8a5e300077b81a93ddb0cffc65d21a536d982fe587e4d9a49c"
+  },
+  {
+    "id": 630,
+    "source": "https://wger.de/media/exercise-video/630/f5e3c55a-d660-446d-90ae-692b07cfaec0.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 27.56,
+    "frame": 11.58,
+    "sha256": "e9ce7be65853baf48886b446aab1630e8d3c727e9a349979d1149ed09e6f4692"
+  },
+  {
+    "id": 636,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/superman.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "a75d3e4458411326794afdbb283e3cae05cb1d4b4f03017cade14c723923598f"
+  },
+  {
+    "id": 655,
+    "source": "https://wger.de/media/exercise-video/655/ccc244f4-5963-40f0-9135-b215c3b173cb.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 10.2,
+    "frame": 4.28,
+    "sha256": "089ca8f3e7fd12805c8ad72d56686e80804f574c2b86a2c65a2f00ae739fde64"
+  },
+  {
+    "id": 659,
+    "source": "https://wger.de/media/exercise-video/659/79051f8d-83b4-47e5-8397-234f6a7fde22.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 15.04,
+    "frame": 6.32,
+    "sha256": "18c34ff85a6ee5de3364d926041dff92a6094a56c9bbeea53bd4cd199d4f592e"
+  },
+  {
+    "id": 660,
+    "source": "https://wger.de/media/exercise-video/660/8dd24e01-ea03-4140-9ffd-361f74ebe38f.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 19.12,
+    "frame": 8.03,
+    "sha256": "cace3bc8fa4b1c2a42cfeecbd55bac0fd5f88994f067af9920e2d047b873c08e"
+  },
+  {
+    "id": 674,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1907/DOD_106974689/DOD_106974689-640x480-922k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/694415/trx-mid-row",
+    "segment": [
+      0.0,
+      12.5
+    ],
+    "frame": 7.5,
+    "view": "wide",
+    "seconds": 12.52,
+    "sha256": "90ef867cedd7158a05be6fe2132d6a5c60b64ff10366486aab2e3ef851183a79"
+  },
+  {
+    "id": 683,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1906/DOD_106947803/DOD_106947803.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/692525/power-clean",
+    "segment": [
+      0.0,
+      24.6
+    ],
+    "frame": 17.6,
+    "view": "wide",
+    "seconds": 24.6,
+    "sha256": "df831f9fa1d6c613e4a49489d9d7e6e74a05dc4adb0362f0e4d69e97a3a230c9"
+  },
+  {
+    "id": 687,
+    "source": "https://wger.de/media/exercise-video/687/5f488060-d579-42f3-b9db-a74f533a92e4.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 8.44,
+    "frame": 3.54,
+    "sha256": "4aba90e50401ad3464140cb974bbfa9058287b14bb0594410fcff2b1e6f16f58"
+  },
+  {
+    "id": 693,
+    "source": "https://wger.de/media/exercise-video/693/61140d65-3014-49b6-9d18-f98f71153e03.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 13.32,
+    "frame": 5.59,
+    "sha256": "b6a68ecfe852c1f62ef20e1169d91a9bbeeb571f4bb90909b4f70457f66ccb15"
+  },
+  {
+    "id": 802,
+    "source": "https://wger.de/media/exercise-video/802/9ebb6c1d-24d0-4ae5-a0ee-06ab7f9662e8.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 12.72,
+    "frame": 5.34,
+    "sha256": "4ae127f056766c88f1736d5bc0c4f46bf1300cef7026b3378c372204c682833b"
+  },
+  {
+    "id": 803,
+    "source": "https://wger.de/media/exercise-video/803/1fddad2d-5db2-410c-bab4-e7de13de676b.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 9.28,
+    "frame": 3.9,
+    "sha256": "75f4dc413d12d95f87992c926c9d3fcbbee579009488f82aa03c917f160b2fcd"
+  },
+  {
+    "id": 822,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/bent-over-low-pulley-rear-delt-fly.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "38eae1b8741287bc4664810b064993238b77acfe00b6ddba26e966396bc59ac2"
+  },
+  {
+    "id": 909,
+    "source": "https://wger.de/media/exercise-video/909/2ba309a0-451a-4cd5-bc4e-72c075ab70b2.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 23.6,
+    "frame": 9.91,
+    "sha256": "627058b45f4c0c5d987b849dcade34e7a0b868846d5629e6a22d2d9af65992d1"
+  },
+  {
+    "id": 910,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/nordic-hamstring-curl.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "d8dd984826e8b4a8f5d340ba27b38011d0583cdd689305bfdbbbb6cebd5fd36e"
+  },
+  {
+    "id": 958,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215263/DOD_106215263-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640262/trx-bicep-curls",
+    "segment": [
+      6.0,
+      18.0
+    ],
+    "frame": 2.5,
+    "view": "upper",
+    "seconds": 12.0,
+    "sha256": "83d651cd800d7fb8ae5e9a8a7df5ae5010038ec9a3501192a508cb7eb5f01dce"
+  },
+  {
+    "id": 976,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215218/DOD_106215218-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640229/med-ball-v-up",
+    "segment": [
+      0.0,
+      12.6
+    ],
+    "frame": 6.5,
+    "view": "lower",
+    "seconds": 12.6,
+    "sha256": "d41fdee84ed7e5f0cfa000c4cd6a5e1d171f64a937152eae2643d7d6b8b35913"
+  },
+  {
+    "id": 984,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849799/DOD_104849799-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551832/stationary-forward-lunge",
+    "segment": [
+      12.5,
+      25.0
+    ],
+    "frame": 3.9,
+    "seconds": 12.52,
+    "sha256": "48039c491fd7b8782b9b7f3de1e22559a85ec86bcd3193c105cdccebd6c430bf"
+  },
+  {
+    "id": 986,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1905/DOD_106712467/DOD_106712467-640x480-922k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/677362/lateral-lunge",
+    "segment": [
+      7.6,
+      10.6
+    ],
+    "frame": 1.65,
+    "view": "wide",
+    "seconds": 3.0,
+    "sha256": "aa0bf661045249fe5fc81673c14abc0a72c513383e5aad7cbb2074d3b7c3bd5d"
+  },
+  {
+    "id": 987,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1905/DOD_106712467/DOD_106712467-640x480-922k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/677362/lateral-lunge",
+    "segment": [
+      4.1,
+      7.6
+    ],
+    "frame": 1.8,
+    "view": "wide",
+    "seconds": 3.48,
+    "sha256": "d5f1c9c89c36ad934f8f07cae00c92233a67ba96a26a3f63cf99e31c7cabf84f"
+  },
+  {
+    "id": 996,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1710/DOD_104966777/DOD_104966777-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/558587/mountain-climbers",
+    "segment": [
+      7.5,
+      21.6
+    ],
+    "frame": 7.2,
+    "seconds": 14.08,
+    "sha256": "6f99ffa8b820ac01b7cb451a53be3f14d8955f1ac27259fb6bb743eca844ad2b"
+  },
+  {
+    "id": 999,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849830/DOD_104849830-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551833/stationary-reverse-lunge",
+    "segment": [
+      10.0,
+      24.8
+    ],
+    "frame": 5.8,
+    "seconds": 14.8,
+    "sha256": "901b1720d2ef81e307b9be2534b58b4df32705d4dce6ccab565c0d794de9c23b"
+  },
+  {
+    "id": 1089,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1906/DOD_106947745/DOD_106947745-640x480-922k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/692500/med-ball-russian-twist",
+    "segment": [
+      0.0,
+      9.9
+    ],
+    "frame": 6.4,
+    "view": "wide",
+    "seconds": 9.92,
+    "sha256": "19c43c8dc80d3d28c36e38f9eee8240f7e123926faf71abfb6c11293c43a41d3"
+  },
+  {
+    "id": 1093,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/2011/DOD_108069289/DOD_108069289-1024x576-1769k.mp4",
+    "author": "Douglas Bedford, Navy Personnel Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/773313/us-navy-rowing-machine-cfl-acfl-training-official",
+    "segment": [
+      223.0,
+      242.0
+    ],
+    "frame": 4.5,
+    "seconds": 19.0,
+    "sha256": "78d039f3296be6dcf81d46ce58bc61705ccdc0a756f7e06adcab745ef4e668ec"
+  },
+  {
+    "id": 1117,
+    "source": "https://wger.de/media/exercise-video/1117/164a6d0d-dacf-44f3-81f1-8e74a35b0300.mp4",
+    "seconds": 12.12,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "0af92f28f48b95331748c195169fed2dda815a4b12730ca65405751d26bea83a"
+  },
+  {
+    "id": 1138,
+    "source": "https://wger.de/media/exercise-video/1138/2000c007-1e08-4999-9515-da5b84f277b9.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 14.6,
+    "frame": 6.13,
+    "sha256": "219126b086d472e40a12f774449af8df467952adf28825db1752c5f6361b3527"
+  },
+  {
+    "id": 1192,
+    "source": "https://wger.de/media/exercise-video/1192/83e33344-7543-4e0f-81b4-43990d38e7f3.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 12.64,
+    "frame": 5.31,
+    "sha256": "69e1736f6fbe5d408460f3f975e42075ff74bf07edc883ad906e45e3ccd16aa4"
+  },
+  {
+    "id": 1193,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106223258/DOD_106223258-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640994/russian-twist",
+    "segment": [
+      0.0,
+      12.7
+    ],
+    "frame": 6.0,
+    "view": "lower",
+    "seconds": 12.72,
+    "sha256": "6430a18ea6e553ab2b491f78dbc40bdfa8112113645a6e85f9c2e7b04f1dec77"
+  },
+  {
+    "id": 1198,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215252/DOD_106215252-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640257/smith-machine-inverted-row",
+    "segment": [
+      3.5,
+      18.0
+    ],
+    "frame": 8.0,
+    "view": "upper",
+    "seconds": 14.48,
+    "sha256": "85b2bb2ce768a9644367f18c44ef64e4a808f8e4a2194f29dc2956b47fbc058b"
+  },
+  {
+    "id": 1211,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1708/DOD_104811530/DOD_104811530-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/548720/dumbbell-single-leg-deadlift",
+    "segment": [
+      18.5,
+      40.5
+    ],
+    "frame": 17.0,
+    "seconds": 22.0,
+    "sha256": "3c9046880f7e6127f288966bbd6929596d7b0364c2fcebb69882f703e82db10c"
+  },
+  {
+    "id": 1259,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106233664/DOD_106233664-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/642049/trx-oblique-crunch",
+    "segment": [
+      0.0,
+      10.0
+    ],
+    "frame": 4.0,
+    "view": "upper",
+    "seconds": 10.0,
+    "sha256": "375abd0f84196af7e0789ec76ee435a1d0e79dfbf83d7741f543047d1efde797"
+  },
+  {
+    "id": 1266,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215398/DOD_106215398-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640286/trx-tricep-press",
+    "segment": [
+      7.0,
+      23.0
+    ],
+    "frame": 8.0,
+    "view": "upper",
+    "seconds": 16.0,
+    "sha256": "5289916d998eea24ea619fb358b0838eb89a76b17b958b4746c2d509fc7cb563"
+  },
+  {
+    "id": 1270,
+    "source": "https://wger.de/media/exercise-video/1270/ba908bfe-ce54-4d14-be88-f5f5827761f0.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 29.12,
+    "frame": 12.23,
+    "sha256": "7fb7010126c31352cc6991c212fbca3a99c2f5b3fca95d2acd43e47ce1a869c5"
+  },
+  {
+    "id": 1304,
+    "source": "https://wger.de/media/exercise-video/1304/ce88956b-bc16-499d-a71d-7cf4d7147906.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 14.56,
+    "frame": 6.12,
+    "sha256": "198c2356cc848903471c4de3fa049186c7a391f0449b731c448a68229ff39ed7"
+  },
+  {
+    "id": 1312,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104808637/DOD_104808637-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/548443/body-weight-squat",
+    "segment": [
+      16.0,
+      29.4
+    ],
+    "frame": 2.0,
+    "seconds": 13.4,
+    "sha256": "7a6b2a62b72ee2c20c2244c13d7f8b0870eb396405fa24b2f1a749db283a42ed"
+  },
+  {
+    "id": 1366,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1708/DOD_104811547/DOD_104811547-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/548725/dumbbell-split-squat",
+    "segment": [
+      15,
+      32
+    ],
+    "frame": 4.5,
+    "seconds": 17.0,
+    "sha256": "10a2f47b2d0e4064cefb683c42fae1621db01710ddfe417b24b9ccc6d7d3efc3"
+  },
+  {
+    "id": 1373,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104829403/DOD_104829403-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/550429/box-jump",
+    "segment": [
+      21,
+      33.5
+    ],
+    "frame": 2.45,
+    "seconds": 12.52,
+    "sha256": "6ca8b5694b452a6f68f712135a0bc682e4835a91f28ec509e2b8fd63811742b0"
+  },
+  {
+    "id": 1395,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104840801/DOD_104840801-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551381/frontal-leg-swing",
+    "segment": [
+      10.5,
+      26.0
+    ],
+    "frame": 6.0,
+    "seconds": 15.48,
+    "sha256": "affeec259ae9c6f140f92d679b2b23a07add2d151b7729046f7c703e9bb5b088"
+  },
+  {
+    "id": 1411,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215220/DOD_106215220-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640231/oblique-heel-touch",
+    "segment": [
+      6.4,
+      11.3
+    ],
+    "frame": 2,
+    "view": "lower",
+    "seconds": 4.92,
+    "sha256": "9f92a6d155d7ab31a5ae6136d3bdd0c4b5146cc211c2ef9f5d199d7166a08a9e"
+  },
+  {
+    "id": 1414,
+    "source": "https://wger.de/media/exercise-video/1414/c2928ee4-f89a-458c-aa44-eadc36049a17.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 23.2,
+    "frame": 9.74,
+    "sha256": "0618b231f6c969861c316622375e9b3034e70baa91c51d7eda41483b645bc9f0"
+  },
+  {
+    "id": 1440,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106211134/DOD_106211134-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/639925/barbell-push-press",
+    "segment": [
+      6.0,
+      20.0
+    ],
+    "frame": 5.0,
+    "view": "upper",
+    "seconds": 14.0,
+    "sha256": "8dcfa0403c49d8e045b72d2da377e783fe4a8784678fe9a0cef1a8a8432cad85"
+  },
+  {
+    "id": 1452,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/2005/DOD_107833950/DOD_107833950-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/754447/supine-knee-chest-stretch",
+    "segment": [
+      0.0,
+      17.9
+    ],
+    "frame": 11.0,
+    "seconds": 17.92,
+    "sha256": "72c03822911c36ae8a384bc76b6e6804e235a47453a18af947733be7700d1cb6"
+  },
+  {
+    "id": 1480,
+    "source": "https://wger.de/media/exercise-video/1480/c02011b0-2a2e-4fc1-a5d7-fb5c861b65ad.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 16.64,
+    "frame": 6.99,
+    "sha256": "e03a0e61d8be98c2f05c9bc6b7c1ccc392fa31a60f0fce0a6c3f39ddbead7ed0"
+  },
+  {
+    "id": 1509,
+    "source": "https://wger.de/media/exercise-video/1509/2a423950-1004-4f5c-a36c-a94d66e40749.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 13.56,
+    "frame": 5.7,
+    "sha256": "f3abeb6272076775d1eaada34a606c47297edcf22b300fc61b510ad629ce96d8"
+  },
+  {
+    "id": 1513,
+    "source": "https://wger.de/media/exercise-video/1513/fd300c18-73e5-4441-a863-833e5bde49a2.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 10.6,
+    "frame": 4.45,
+    "sha256": "138dd7bf6d4db54e297d618bc561c9269a32c589b9d9347ce44da769c77ea829"
+  },
+  {
+    "id": 1525,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106191242/DOD_106191242-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/638228/med-ball-slam",
+    "segment": [
+      0.0,
+      12.8
+    ],
+    "frame": 6.0,
+    "view": "upper",
+    "seconds": 12.8,
+    "sha256": "5082f34ed7ed172f41718a8a0b98164d12829ff3d2ff712394102b173b01330f"
+  },
+  {
+    "id": 1551,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106191274/DOD_106191274-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/638236/pushups",
+    "segment": [
+      3.2,
+      15.0
+    ],
+    "frame": 4.0,
+    "view": "upper",
+    "seconds": 11.8,
+    "sha256": "eeac92950157eb9b4d907796c98bf1a722401c12876eab5de581093db65cbc58"
+  },
+  {
+    "id": 1593,
+    "source": "https://wger.de/media/exercise-video/1593/96717c9e-b249-48dd-a344-68752dffcce4.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 14.28,
+    "frame": 6.0,
+    "sha256": "ea2d28e49fa347feedef3c165c700719b1a3214b74986eeee4a315690724fcc0"
+  },
+  {
+    "id": 1648,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/weighted-crunch.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "4fda8e5729c37b05e1bafc783d895803af354fa6a751349a29f471d9c1ea9969"
+  },
+  {
+    "id": 1660,
+    "source": "https://wger.de/media/exercise-video/1660/af97b9ee-c20c-48d1-9618-c660cf9627c3.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 13.52,
+    "frame": 5.68,
+    "sha256": "a0388604e0bb7d9d42bfa98e3ad71932799b2b12fc62320e9164ce1024919c76"
+  },
+  {
+    "id": 1669,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Jumping_Jacks-GcfADxQr0kI.webm",
+    "author": "Paul Sandburg Fitness",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "frame": 14,
+    "seconds": 38.76,
+    "sha256": "a3a956f0216a4199df849f89020622876cdea484a46c5bb6248afd5286842199"
+  },
+  {
+    "id": 1670,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849745/DOD_104849745-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551823/sagittal-leg-swing",
+    "segment": [
+      17.9,
+      26.5
+    ],
+    "frame": 4.5,
+    "seconds": 8.6,
+    "sha256": "e7fb9f7c342dfb6da5ee80eae63dffffb6effba2522c1959a050d5e2c54f21dd"
+  },
+  {
+    "id": 1690,
+    "source": "https://wger.de/media/exercise-video/1690/b1e020da-fd83-4953-b3b0-248cdfae675b.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 28.24,
+    "frame": 11.86,
+    "sha256": "4b5da20aa8b34950848b074e52c32e8d84874d58e475ba1ff6c2c4699609842c"
+  },
+  {
+    "id": 1691,
+    "source": "https://wger.de/media/exercise-video/1691/d6f679ac-5ab1-489b-97e5-2425d4606698.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 9.96,
+    "frame": 4.18,
+    "sha256": "5a43e1b463446206294e34546ffff08e50147158f00584c4278f1eaabb0cc9a9"
+  },
+  {
+    "id": 1694,
+    "source": "https://wger.de/media/exercise-video/1694/f6e35627-9e39-4feb-92be-21e7837afe0c.MP4",
+    "seconds": 25.12,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "9c1d561c3902a7df42f4c86befb59eb195e3108bd37951a1a43e4e1c9bb3f976"
+  },
+  {
+    "id": 1695,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/wide-grip-pull-up.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 5.84,
+    "frame": 2.45,
+    "sha256": "cdb6c301b4a0d9be3cefe04e8506a1510c551e368cda680f2e27b23ce0b6db2e"
+  },
+  {
+    "id": 1700,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106211142/DOD_106211142-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/639927/barbell-romanian-deadlift",
+    "segment": [
+      6.0,
+      25.0
+    ],
+    "frame": 7.6,
+    "view": "upper",
+    "seconds": 19.0,
+    "sha256": "a368d643e2a8abbdb2ed954dfa35c8d084b6031581a7994a8daefb09484d6b10"
+  },
+  {
+    "id": 1706,
+    "source": "https://wger.de/media/exercise-video/1706/b49070e3-e460-4ad5-be17-fbcaa13ba6e9.mp4",
+    "seconds": 18.92,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "3ad616fdefeca78f664b39258035017f7de66e8df3db78780ee63481d05f1811"
+  },
+  {
+    "id": 1725,
+    "source": "https://wger.de/media/exercise-video/1725/e5b7deff-3201-4e96-a6f9-64f0a316dd02.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 15.64,
+    "frame": 6.57,
+    "sha256": "72c3526d4c19bd19323c9aae6bc973ef1f53d66ec7e28849c3f17490bd5d49d2"
+  },
+  {
+    "id": 1726,
+    "source": "https://wger.de/media/exercise-video/1726/5be24e07-c686-41e5-ba99-09155223bf89.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 11.44,
+    "frame": 4.8,
+    "sha256": "80da18d26728e15e90f4cba56fa93190c356d57f1ead62a489702ae8e6f38066"
+  },
+  {
+    "id": 1731,
+    "source": "https://wger.de/media/exercise-video/1731/9b6c6282-b62a-43aa-98a4-98f236e3a7ee.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 12.8,
+    "frame": 5.38,
+    "sha256": "3570fad46356458314961f6c9d47ead3782086e0d43e302269fd267b903ae8c8"
+  },
+  {
+    "id": 1744,
+    "source": "https://wger.de/media/exercise-video/1744/252137db-e041-426c-8445-dc1278283e1d.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 6.28,
+    "frame": 2.64,
+    "sha256": "199608edecb49e8e59f58a62bff600b8821fd48a4587d9e2f887fa296819032b"
+  },
+  {
+    "id": 1747,
+    "source": "https://wger.de/media/exercise-video/1747/7af1d939-4e91-40ad-85f0-07cd809597c9.mp4",
+    "seconds": 21.0,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "7a35a99338d0ef9c1eb65cef891b89122040f621239f17135fa777ffe492ffde"
+  },
+  {
+    "id": 1748,
+    "source": "https://wger.de/media/exercise-video/1748/a98aa4e6-59be-44f0-83a6-f389e7395d8a.mp4",
+    "seconds": 26.2,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "8870a5a3de48cfb7d7ad6127341bbfd43cb6d1e49aa3c246522dd5cc5369d9bf"
+  },
+  {
+    "id": 1773,
+    "source": "https://wger.de/media/exercise-video/1773/616c91f9-2970-4632-958f-a41a4a699bdd.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 11.2,
+    "frame": 4.7,
+    "sha256": "0ffe3512490b6ec66e968821f9187344b1a2a1841786e3653fb0387ffa0e968e"
+  },
+  {
+    "id": 1775,
+    "source": "https://wger.de/media/exercise-video/1775/a0d24896-15c7-402b-ab00-3c8289b62615.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 9.76,
+    "frame": 4.1,
+    "sha256": "9ab2e23cf4cd37e40fbe05492a513a42f592b2056a64864b51fc4eb210ade5e2"
+  },
+  {
+    "id": 1779,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106223239/DOD_106223239-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640981/landmine-rotation",
+    "segment": [
+      4.4,
+      22.0
+    ],
+    "frame": 5.5,
+    "view": "upper",
+    "seconds": 17.6,
+    "sha256": "28741e7a90ef3b85967c41a7e6b6cab9256a5cec973660a33616965d23fe745c"
+  },
+  {
+    "id": 1829,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104837367/DOD_104837367-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551133/landmine-thrust",
+    "segment": [
+      19.5,
+      39.2
+    ],
+    "frame": 10.6,
+    "seconds": 19.72,
+    "sha256": "9f85f40bee3668be146509969f6b0cdc32c4ecd12fef1740c2fb3cce493a129f"
+  },
+  {
+    "id": 1830,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104816408/DOD_104816408-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/549287/barbell-reverse-lunge",
+    "segment": [
+      12,
+      28.8
+    ],
+    "frame": 2.5,
+    "seconds": 16.8,
+    "sha256": "64f2dd8ce805607779322b4a4932db7c2e7b0f600a492bb25bba6aa1a39b3e10"
+  },
+  {
+    "id": 1862,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1905/DOD_106712458/DOD_106712458-640x480-922k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/677358/hip-circles",
+    "segment": [
+      0.0,
+      13.0
+    ],
+    "frame": 6.0,
+    "view": "wide",
+    "seconds": 13.0,
+    "sha256": "36cc7c984c0f924db25ab40fe243623d0212ec9ab106048b28b80002f38b7e6a"
+  },
+  {
+    "id": 1867,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104837385/DOD_104837385-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551136/pvc-half-kneeling-hip-flexor",
+    "segment": [
+      12.0,
+      34.0
+    ],
+    "frame": 9.0,
+    "seconds": 22.0,
+    "sha256": "b9cebd8f25d0d94e5cb50cc1cb02d3d7db13191da4c09ed24311fb7b11bebae0"
+  },
+  {
+    "id": 1869,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1907/DOD_107054990/DOD_107054990.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/699170/glute-stretch",
+    "segment": [
+      4.0,
+      32.0
+    ],
+    "frame": 6.0,
+    "view": "wide",
+    "seconds": 28.0,
+    "sha256": "38a9cab9d1595ac73a12bc73e70269ca0d7392bd8f7d1c99cb5f530f6accbddc"
+  },
+  {
+    "id": 1873,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1907/DOD_107054995/DOD_107054995.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/699175/quad-stretch",
+    "segment": [
+      3.6,
+      22.7
+    ],
+    "frame": 6.0,
+    "view": "wide",
+    "seconds": 19.08,
+    "sha256": "21f980ec00833613791452b6bcc1114fe42b647c7a5ff543c3e1e31da4e21ce7"
+  },
+  {
+    "id": 1900,
+    "source": "https://wger.de/media/exercise-video/1900/f7a3e1ae-0cc7-4988-a82e-58e7a5a8e215.MP4",
+    "seconds": 8.64,
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "frame": 2,
+    "sha256": "3e063b53a53d8038b47769d19455af974eb101e791c47a400ad352488a36ccbf"
+  },
+  {
+    "id": 1903,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849907/DOD_104849907-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/551862/walking-lunge",
+    "segment": [
+      15.5,
+      35.8
+    ],
+    "frame": 12.4,
+    "seconds": 20.32,
+    "sha256": "e018736f72b2f09f071e03c7fdbc07273b0ab51a18e03260c969a0a5a006231b"
+  },
+  {
+    "id": 1922,
+    "source": "https://wger.de/media/exercise-video/1922/ca41bcdc-e07b-40d3-a8c5-49cc59713710.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 8.12,
+    "frame": 3.41,
+    "sha256": "938ce3c6c8cc23e8c9acab60d38756bb3234ccdc3c9db4a27d24c2b8951a1e42"
+  },
+  {
+    "id": 1928,
+    "source": "https://wger.de/media/exercise-video/1928/8548f3aa-ea45-46ed-99d0-ebdf1b5c2dd1.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 15.76,
+    "frame": 6.62,
+    "sha256": "c742fc40ba731a1ff20935b097b61654218b271a0324c1a1131b030a96a94f8c"
+  },
+  {
+    "id": 1950,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/it-band-foam-rolling.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 8.0,
+    "frame": 3.36,
+    "sha256": "57e9f51b3d64d2a30553a0c5e302d69781bbb5daac8d3c90589e40631f1dfaf9"
+  },
+  {
+    "id": 1956,
+    "source": "https://raw.githubusercontent.com/namnq/workout-free-videos/v2.0.0/media/video/fire-hydrant-circles.mp4",
+    "author": "namnq · GymPlan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "seconds": 6.84,
+    "frame": 2.87,
+    "sha256": "64e423ed30a08e193129836de427d458d6519ab5e5cb9e4b156e3ec0012f637d"
+  },
+  {
+    "id": 1969,
+    "source": "https://wger.de/media/exercise-video/1969/27402ef5-fc94-4302-a913-f6dc17dec9a5.MP4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 16.36,
+    "frame": 6.87,
+    "sha256": "539a08ebf81944830925bea54fcb1c5f9e6b957c5d227e557c3fd55446ada6d6"
+  },
+  {
+    "id": 2529,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106173382/DOD_106173382-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/636850/clap-chest-pushups",
+    "segment": [
+      8.8,
+      17.0
+    ],
+    "frame": 2.4,
+    "view": "lower",
+    "seconds": 8.2,
+    "sha256": "50834a5a4cd1020504d4fd4682a9b685ef8f34f97c9f30c43ea8accfed2db712"
+  },
+  {
+    "id": 2623,
+    "source": "https://wger.de/media/exercise-video/2623/a04b82ad-1c7f-4d11-92d1-45984f343f39.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 16.96,
+    "frame": 7.12,
+    "sha256": "bdf754dc25b99d0df702e299aec6c92f0cdbcc22f9c9365a1192bd2bc23a83c5"
+  },
+  {
+    "id": 2669,
+    "source": "https://wger.de/media/exercise-video/2669/812acc12-bc73-4fed-b00f-732c43dcf369.mp4",
+    "author": "Goulart",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seconds": 16.84,
+    "frame": 7.07,
+    "sha256": "47b76dcd69e6f5fcc4ef4c47d8e1c0168861fb87b1b9a648892d8c0fbe526bfd"
+  },
+  {
+    "id": 2685,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1907/DOD_107054996/DOD_107054996.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/699176/shoulder-stretch",
+    "segment": [
+      4.0,
+      20.0
+    ],
+    "frame": 3.0,
+    "view": "wide",
+    "seconds": 16.0,
+    "sha256": "a0b734a6b7dc055df0ea6beced7926ddde102695adaffe9ffa6391eb62d9fca7"
+  },
+  {
+    "id": 2689,
+    "source": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215399/DOD_106215399-1024x576-1769k.mp4",
+    "author": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command · DVIDS",
+    "license": "Public Domain (US) · 使用条件",
+    "licenseUrl": "https://www.dvidshub.net/about/copyright",
+    "dvids": "https://www.dvidshub.net/video/640287/v-ups",
+    "segment": [
+      0.0,
+      12.3
+    ],
+    "frame": 2.5,
+    "view": "lower",
+    "seconds": 12.32,
+    "sha256": "8d3aa96a16333ca96cf9e6324f5091037efceeba9be3c0cc6aa42889d48e57f8"
+  }
+]

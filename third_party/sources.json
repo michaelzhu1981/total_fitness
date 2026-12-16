@@ -1,0 +1,6 @@
+{
+  "provider": "wger",
+  "official": "https://wger.de",
+  "local": "http://host.docker.internal:8080",
+  "localBrowser": "http://127.0.0.1:8080"
+}

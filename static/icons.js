@@ -1,0 +1,36 @@
+const paths = {
+  camera: 'M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z',
+  person: 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',
+  eye: 'M2 12Q12 -3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  eyeOff: 'M3 3l18 18M9 5Q16 3 22 12l-3 4M6 7l-4 5q7 10 15 6M10 10a3 3 0 0 0 4 4',
+  signout: 'M10 4H4v16h6M9 12h12m-5-5 5 5-5 5',
+  dumbbell: 'm2 9 7-7m-8 4 5-5m9 21 7-7m-4 8 5-5M5 6l13 13M5 11l6-6m2 14 6-6',
+  cal: 'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.5M8 17h1m3 0h1',
+  cup: 'M6 3h12v6a6 6 0 0 1-12 0V3ZM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5m-5 3v4m-5 2h10m-8 0 3-3 3 3',
+  book: 'm12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
+  bell: 'M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7Zm5 10q2 2.5 4 0',
+  down: 'm6 9 6 6 6-6',
+  left: 'm15 5-7 7 7 7',
+  right: 'm9 5 7 7-7 7',
+  arrow: 'M4 12h16m-6-6 6 6-6 6',
+  up: 'm6 15 6-6 6 6',
+  clock: 'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 6v6l4 2',
+  fire: 'M13 2c0 5-6 6-5 12-2-1-2-3-2-4-6 7 1 12 6 12 9 0 11-10 5-15 1 4-1 5-1 5 1-5-1-8-3-10Z',
+  bars: 'M4 20v-5h3v5zm7 0V9h3v11zm7 0V4h3v16z',
+  edit: 'M15 5 19 9M4 20l5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L5 15l-1 5Z',
+  plus: 'M5 12h14M12 5v14',
+  minus: 'M5 12h14',
+  x: 'M5 5l14 14M19 5 5 19',
+  play: 'M6.5 4.9q0-2 1.8-1l12 7.1q1.6 1 0 2l-12 7.1q-1.8 1-1.8-1Z',
+  check: 'm4 12 5 5L20 6',
+  search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
+  list: 'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
+  pause: 'M7 4h3v16H7zM14 4h3v16h-3z',
+  more: 'M4 12h.1m7.9 0h.1m7.9 0h.1',
+  lock: 'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',
+  trash: 'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 5v6m4-6v6',
+}
+export function icon(name, size = 20) {
+  const fill = ['play', 'pause', 'fire', 'bars'].includes(name)
+  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${name === 'more' ? 4 : name === 'dumbbell' ? 2.1 : fill ? 1.2 : 1.85}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
+}

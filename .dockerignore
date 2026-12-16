@@ -1,0 +1,16 @@
+*
+!static/
+!media/
+!LICENSE
+!exercises.tsv
+!server.py
+!accounts.py
+
+!third_party/exercises.json
+!third_party/videos.json
+!third_party/sources.json
+!third_party/notices.html
+!credits.py
+!catalog.py
+!scripts/
+scripts/__pycache__/

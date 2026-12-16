@@ -1,0 +1,19 @@
+name: total-fitness
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${TF_PORT:-8090}:8000"
+    restart: unless-stopped
+    volumes:
+      - fitness-data:/data
+    read_only: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health',timeout=3)"]
+      interval: 20s
+      start_period: 10s
+      start_interval: 2s
+      timeout: 5s
+      retries: 3
+volumes:
+  fitness-data:
