@@ -80,7 +80,7 @@ function notify(text) {
       warning = document.createElement('p')
       warning.className = 'formerror'
       warning.role = 'alert'
-      dialog.append(warning)
+      $('.dialog-content').append(warning)
     }
     warning.textContent = text
     warning.scrollIntoView({ block: 'nearest' })
@@ -149,9 +149,14 @@ async function init() {
 }
 function modal(body, wide = false) {
   dialog.className = wide ? 'wide' : ''
-  dialog.innerHTML = icon('close', 'x', '关闭', 'round close', 19) + body
+  dialog.innerHTML = `<div class="dialog-head">${icon('close', 'x', '关闭', 'round close', 19)}</div>
+    <div class="dialog-content">${body}</div>`
+  const content = $('.dialog-content')
+  // Keep the heading and close button in view while the rest of the dialog scrolls.
+  const heading = content.firstElementChild
+  if (heading?.matches('h2, .title')) $('.dialog-head').append(heading)
   if (!dialog.open) dialog.showModal()
-  dialog.scrollTop = 0
+  content.scrollTop = 0
 }
 function close() {
   $('#profile')?.disposeAvatar()
@@ -243,8 +248,8 @@ function home() {
     <h1>${esc(p.name)}</h1>
     <div class="meta"><span>${I('dumbbell', 19)}${p.items.length} 个动作</span><i></i><span>${I('book', 18)}${sets(p)} 组</span><i></i><span>${I('clock', 18)}约 ${p.minutes} 分钟</span></div>
     <div class="heroactions">${button('start', I('play', 17) + (state.active?.id === p.id ? '继续训练' : already ? '再次训练' : '开始训练'), 'primary start')}
-    ${button('plans', I('list', 18) + '全部计划', 'ghost', '全部计划')}</div>
-    ${state.plans.length > 1 ? `<div class="carousel"><span><b>${pad(idx + 1)}</b> / ${pad(state.plans.length)}</span>${icon('cycle:-1', 'left', '上一个计划')}${icon('cycle:1', 'right', '下一个计划')}</div>` : ''}
+    ${button('plans', I('list', 18) + '全部计划', 'ghost', '全部计划')}
+    ${state.plans.length > 1 ? `<div class="carousel"><span><b>${pad(idx + 1)}</b> / ${pad(state.plans.length)}</span>${icon('cycle:-1', 'left', '上一个计划')}${icon('cycle:1', 'right', '下一个计划')}</div>` : ''}</div>
   </section>
   <div class="layout"><section class="card moves">
     <div class="between"><h2>训练动作 <small>${p.items.length}</small></h2>${button('edit:' + p.id, I('edit', 16) + '编辑计划', 'minor')}</div>
@@ -354,7 +359,7 @@ function prizeDetail(x) {
         )
         .join('')}</div>`
     : ''
-  modal(`<div class="award prize-detail">${medal(x)}${title(x.name, x.en)}<p>${x.text}</p>
+  modal(`<h2>奖杯详情</h2><div class="award prize-detail">${medal(x)}${title(x.name, x.en)}<p>${x.text}</p>
     <progress aria-label="解锁进度" value="${Math.min(x.n, x.goal)}" max="${x.goal}"></progress>
     <b>${prizeCount(x)}</b>${earned}
     ${stamps}<p class="prize-hint">${x.won && x.key === 'wave' ? '🐳 来自深海的回信　今天的浪花我收到了，下次训练见！' : x.hint}</p>
@@ -444,7 +449,7 @@ function library() {
     heading(
       '动作库',
       'Exercise Library',
-      `<div class="lib-tools"><label class="search">${I('search', 18)}<input id="search" type="search" value="${esc(keyword)}" placeholder="搜索动作、英文名或器械"></label>${button('syncInfo', '同步动作', 'outline')}</div>`,
+      `<div class="lib-tools"><label class="search">${I('search', 18)}<input id="search" type="search" value="${esc(keyword)}" aria-label="搜索动作" placeholder="搜索动作、英文名或器械"></label>${button('syncInfo', '同步动作', 'outline')}</div>`,
     ) +
     `<div class="filters">${['', ...parts].map((p) => button('part:' + p, p || '全部 ' + all.length, filter === p ? 'chosen' : '')).join('')}</div>
     <div class="refine">
@@ -467,9 +472,9 @@ function library() {
       ${selectBox('scope', '所有来源', [
         ['local', '本地目录'],
         ['official', '在线目录'],
-        ['new', '仅在线目录收录'],
+        ['new', '仅在线收录'],
       ])}
-      ${button('clearFilters', '重置', 'link')}<small id="match-count" aria-live="polite"></small>
+      <div class="between filter-summary">${button('clearFilters', '重置', 'link')}<small id="match-count" aria-live="polite"></small></div>
     </div><div class="grid" id="grid"></div><div id="more"></div>`
   )
 }
@@ -740,7 +745,7 @@ function editor(id, source) {
     true,
   )
   editRows()
-  sortableRows($('#rows'), dialog, moveExercise)
+  sortableRows($('#rows'), $('.dialog-content'), moveExercise)
 }
 function moveExercise(from, to) {
   const [item] = draft.items.splice(from, 1)
@@ -1124,7 +1129,7 @@ document.addEventListener('click', (e) => {
             .map((p) =>
               button(
                 'select:' + p.id,
-                title(p.name) + (logs(today()).some((l) => l.id === p.id) ? '已完成' : '待训练'),
+                title(p.name) + `<span class="tag">${logs(today()).some((l) => l.id === p.id) ? '已完成' : '待训练'}</span>`,
                 'option',
               ),
             )

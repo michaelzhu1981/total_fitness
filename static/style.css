@@ -18,6 +18,8 @@
   background: var(--bg);
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  --safe-side: max(env(safe-area-inset-left), env(safe-area-inset-right));
 }
 * {
   box-sizing: border-box;
@@ -102,9 +104,11 @@ p {
 }
 .wrap {
   width: min(1184px, 90%);
+  max-width: calc(100% - 2 * var(--safe-side));
   margin: auto;
 }
 header {
+  padding-top: env(safe-area-inset-top);
   background: #fff;
   border-bottom: 1px solid #eceef0;
 }
@@ -281,7 +285,7 @@ span.avatar {
   border: 1.5px solid white;
 }
 main {
-  padding: 28px 0 60px;
+  padding: 28px 0 calc(60px + env(safe-area-inset-bottom));
 }
 .hero {
   position: relative;
@@ -333,9 +337,11 @@ main {
 }
 .meta {
   margin: 24px 0 30px;
+  flex-wrap: wrap;
 }
 .heroactions {
   gap: 18px;
+  flex-wrap: wrap;
 }
 .primary,
 .outline,
@@ -377,9 +383,7 @@ main {
   color: white;
 }
 .carousel {
-  position: absolute;
-  bottom: 32px;
-  right: 36px;
+  margin-left: auto;
   gap: 12px;
 }
 .carousel span {
@@ -514,7 +518,7 @@ h2 small {
 }
 .move {
   display: grid;
-  grid-template-columns: 25px 94px minmax(0, 1fr) 66px 106px 36px;
+  grid-template-columns: 25px 94px minmax(0, 1fr) 66px minmax(106px, max-content) 36px;
   gap: 17px;
   width: 100%;
   padding: 16px 0;
@@ -741,6 +745,7 @@ progress::-webkit-progress-value {
 }
 .pageheading {
   margin: 6px 0 24px;
+  overflow-wrap: anywhere;
 }
 .pageheading h1 {
   font-size: 30px;
@@ -834,6 +839,13 @@ button.chosen {
   width: 250px;
   font-size: 14px;
 }
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #ff531b16;
+}
+.search input:focus {
+  outline: none;
+}
 .month {
   margin-top: 24px;
   text-align: center;
@@ -894,6 +906,11 @@ button.chosen {
 }
 .training .option {
   font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.training .option b,
+.training .between > b {
+  white-space: nowrap;
 }
 .empty {
   padding: 22px 0;
@@ -919,13 +936,42 @@ video {
   font-size: 14px;
 }
 dialog {
+  --inset: 28px;
   width: min(450px, 93vw);
-  max-height: 90dvh;
+  max-width: calc(100% - 2 * var(--safe-side) - 24px);
+  max-height: 90vh;
+  max-height: min(94dvh, 100dvh - 2 * max(env(safe-area-inset-top), env(safe-area-inset-bottom)));
   border: none;
   border-radius: 22px;
-  padding: 28px;
+  padding: 0;
+  overflow-wrap: anywhere;
   color: var(--ink);
   box-shadow: 0 18px 55px #10121635;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.dialog-head {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: calc(var(--inset) - 6px) var(--inset) 10px;
+}
+.dialog-content {
+  padding: 6px var(--inset) var(--inset);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 8px;
+}
+.dialog-content > video:first-child {
+  margin-top: 0;
+}
+.dialog-content > p:first-child,
+.dialog-content > form > label:first-child {
+  margin-top: 0;
 }
 dialog::backdrop {
   background: #12141980;
@@ -938,19 +984,15 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 .close {
-  position: absolute;
-  right: 19px;
-  top: 19px;
+  flex: none;
   background: #f6f7f8;
   border: 0;
-  z-index: 1;
 }
-dialog > h2,
-dialog > .title {
-  margin-right: 36px;
-  margin-bottom: 16px;
+.dialog-head h2,
+.dialog-head .title {
+  padding-top: 4px;
 }
-dialog > .title b,
+.dialog-head .title b,
 .training .title b,
 .award .title b {
   font-size: 20px;
@@ -975,16 +1017,19 @@ dialog > .title b,
   font-size: 14px;
   width: max-content;
   max-width: 92vw;
+  overflow-wrap: anywhere;
 }
 #notice {
   bottom: 10vh;
   pointer-events: none;
 }
 .error {
-  top: 4px;
+  top: calc(4px + env(safe-area-inset-top));
   background: #bd3910;
 }
 .resume {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   background: #26272a;
   color: white;
   padding: 12px 14px;
@@ -1033,6 +1078,7 @@ textarea {
   align-items: end;
 }
 .pair label {
+  min-width: 0;
   margin: 8px 0;
 }
 #editor > label input,
@@ -1075,6 +1121,7 @@ textarea {
 }
 #rows {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   position: relative;
   gap: 8px;
 }
@@ -1191,7 +1238,7 @@ textarea {
     margin: 0;
   }
   .move {
-    grid-template-columns: 22px 78px minmax(0, 1fr) 52px 95px 32px;
+    grid-template-columns: 22px 78px minmax(0, 1fr) 52px minmax(95px, max-content) 36px;
     gap: 11px;
   }
   .moves,
@@ -1209,8 +1256,14 @@ textarea {
   }
 }
 @media (max-width: 960px) {
+  input,
+  textarea,
+  select,
+  .search input {
+    font-size: 16px;
+  }
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   aside {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1263,9 +1316,14 @@ textarea {
   }
   :root {
     --radius: 16px;
+    --nav-space: calc(76px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: var(--nav-space);
+  }
+  #notice {
+    bottom: var(--nav-space);
   }
   .wrap {
-    width: calc(100% - 32px);
+    width: calc(100% - 2 * max(16px, var(--safe-side)));
   }
   .top {
     height: 64px;
@@ -1281,13 +1339,15 @@ textarea {
     background: #fff;
     z-index: 10;
     height: auto;
-    padding: 10px 6px calc(10px + env(safe-area-inset-bottom));
+    padding: 6px max(6px, var(--safe-side)) calc(6px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--line);
     gap: 0;
     justify-content: space-around;
   }
   nav a {
     flex: 1;
+    min-height: 48px;
+    justify-content: center;
     flex-direction: column;
     gap: 4px;
     font-size: 12px;
@@ -1302,8 +1362,40 @@ textarea {
   .user svg {
     display: none;
   }
+  .tools {
+    gap: 6px;
+  }
+  .bell,
+  .user {
+    width: 44px;
+    height: 44px;
+  }
+  .dot:after {
+    right: 10px;
+  }
+  .minor,
+  .link,
+  .danger,
+  .filters button,
+  .speeds button,
+  .plain,
+  .option,
+  .instructions summary {
+    min-height: 40px;
+  }
+  .option {
+    margin-top: 8px;
+    padding: 10px 0;
+  }
+  .flex > .round {
+    margin-top: 8px;
+  }
+  .round {
+    width: 40px;
+    height: 40px;
+  }
   main {
-    padding: 16px 0 calc(92px + env(safe-area-inset-bottom));
+    padding: 16px 0 calc(var(--nav-space) + 16px);
   }
   .hero {
     padding: 24px;
@@ -1323,6 +1415,10 @@ textarea {
   .meta {
     margin: 22px 0;
   }
+  .label span,
+  .meta span {
+    flex-shrink: 0;
+  }
   .meta span {
     gap: 5px;
   }
@@ -1334,22 +1430,20 @@ textarea {
   }
   .start,
   .ghost {
-    height: 42px;
+    height: 44px;
     font-size: 14px;
     padding: 0 16px;
     gap: 6px;
   }
   .carousel {
-    bottom: 26px;
-    right: 18px;
-    gap: 7px;
+    gap: 6px;
   }
   .carousel span {
     display: none;
   }
   .carousel button {
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
   }
   .layout {
     gap: 16px;
@@ -1410,7 +1504,7 @@ textarea {
   }
   .month button {
     height: 59px;
-    padding: 4px;
+    padding: 5px 0;
     gap: 4px;
   }
   .month span {
@@ -1466,22 +1560,48 @@ textarea {
     font-size: 11px;
   }
   dialog {
-    padding: 21px 16px;
+    --inset: 16px;
   }
-  .close {
-    right: 12px;
-    top: 14px;
+  .dialog-head {
+    align-items: center;
+    padding-bottom: 6px;
+  }
+  .dialog-head h2,
+  .dialog-head .title {
+    padding-top: 0;
+  }
+  .dialog-head .plain {
+    width: 36px;
+    margin-left: -8px;
+  }
+  .dialog-head h2 {
+    gap: 4px;
+  }
+  .days label {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 44px;
+  }
+  .days b {
+    width: min(35px, 100%);
+    height: auto;
+    aspect-ratio: 1;
   }
   .editrow {
-    grid-template-columns: 1fr 44px 44px 23px 23px;
+    grid-template-columns: minmax(0, 1fr) 44px 44px 36px 36px;
     gap: 4px;
     font-size: 13px;
   }
-  .option .title b {
-    font-size: 16px;
+  .exercise-name {
+    gap: 3px;
+    min-height: 42px;
   }
   .editrow input,
   .setrow input {
+    height: 42px;
+  }
+  .option .title b {
     font-size: 16px;
   }
   .training .title b {
@@ -1499,14 +1619,16 @@ textarea {
   .plan-choice .title small {
     font-size: 12px;
   }
-  .first-plan .ghost {
-    width: auto;
-    padding: 0 12px;
-    font-size: 14px;
-    gap: 6px;
+  .heroactions {
+    gap: 8px;
   }
-  .first-plan .heroactions {
-    flex-wrap: wrap;
+  .start,
+  .ghost {
+    padding: 0 10px;
+  }
+  .first-plan p,
+  .hero h1 {
+    max-width: 100%;
   }
   .hero {
     padding: 22px 18px;
@@ -1514,15 +1636,6 @@ textarea {
   }
   .hero:before {
     background: linear-gradient(90deg, #000d, #0001 80%), linear-gradient(0deg, #000b, transparent 75%);
-  }
-  .ghost {
-    font-size: 0;
-    width: 40px;
-    padding: 0;
-    gap: 0;
-  }
-  .carousel {
-    right: 16px;
   }
   .move {
     grid-template-columns: 69px minmax(0, 1fr) 32px;
@@ -1547,7 +1660,7 @@ textarea {
   }
   .meta {
     font-size: 12px;
-    gap: 8px;
+    gap: 6px;
   }
   .hero h1 {
     font-size: 27px;
@@ -1563,6 +1676,54 @@ textarea {
   }
   .outline {
     padding: 0 14px;
+  }
+  #editor .pair input {
+    padding: 0 5px;
+  }
+  #editor .flex {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #editor .flex button {
+    width: 100%;
+  }
+  .speeds {
+    gap: 6px;
+  }
+  .speeds button {
+    padding: 5px 10px;
+  }
+}
+@media (max-width: 374px) {
+  .heroactions:has(.carousel) .ghost {
+    font-size: 0;
+    width: 44px;
+    padding: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 359px) {
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .setrow {
+    gap: 5px;
+  }
+  .setrow input {
+    padding-inline: 2px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .training video:not(:fullscreen) {
+    max-height: calc(100dvh - var(--nav-space, 24px));
+  }
+  .dialog-head {
+    padding-block: 8px;
+    align-items: center;
+  }
+  .dialog-content video:not(:fullscreen) {
+    max-height: calc(90dvh - 110px);
   }
 }
 /* Exercise discovery and details */
@@ -1593,11 +1754,17 @@ textarea {
   padding: 10px 12px;
   border-radius: 12px;
 }
+.filter-summary {
+  flex: 1;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+}
 .refine .link {
   padding: 8px;
 }
 #match-count {
   margin-left: auto;
+  text-align: right;
 }
 #more {
   justify-content: center;
@@ -1773,7 +1940,6 @@ video[hidden] {
     min-width: 0;
   }
   .lib-tools input {
-    font-size: 13px;
     width: 100%;
   }
   .lib-tools .outline {
@@ -1786,16 +1952,12 @@ video[hidden] {
     margin-bottom: 12px;
   }
   .refine select {
-    font-size: 13px;
     width: 100%;
+    min-height: 44px;
     padding: 8px;
-  }
-  .refine .link {
-    justify-self: start;
   }
   #match-count {
     font-size: 12px;
-    white-space: nowrap;
   }
   .movement-data {
     flex-wrap: wrap;
@@ -1833,6 +1995,7 @@ video[hidden] {
   }
   .video-tools a {
     margin-left: 0;
+    padding: 10px 0;
   }
   .pictures figure {
     flex-basis: 85%;
@@ -1848,6 +2011,45 @@ video[hidden] {
   }
   .grid .title small {
     font-size: 11px;
+  }
+  #grid .empty {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 960px) {
+  .refine select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 490px) {
+  .text-preview {
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 22px;
+  }
+  .text-preview small {
+    grid-column: 1 / -1;
+  }
+  .text-preview + span {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .pageheading:has(.lib-tools) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .lib-tools {
+    display: contents;
+  }
+  .lib-tools .search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .lib-tools .outline {
+    height: 44px;
   }
 }
 .demo-note {
@@ -2015,11 +2217,13 @@ video[hidden] {
     font-size: 17px;
   }
   .prize-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
   }
   .prize-filters button {
-    font-size: 12px;
-    padding: 8px 11px;
+    font-size: 13px;
+    padding: 8px 4px;
   }
 }
 
