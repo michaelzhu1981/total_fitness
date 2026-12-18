@@ -2688,6 +2688,12 @@ video[hidden] {
   border-radius: 12px;
 }
 .planet:hover { color: white }
+.planet b span {
+  margin-left: 5px;
+  font-size: 11px;
+  font-weight: 400;
+  color: #c3d4f9;
+}
 .planet small span { white-space: nowrap }
 .planet small span::before { content: " · " }
 @container (max-width: 103px) {
@@ -2716,25 +2722,17 @@ video[hidden] {
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--planet), white 24%), var(--planet) 54%, #232046 105%);
   box-shadow: 0 0 16px color-mix(in srgb, var(--planet) 38%, transparent);
 }
-.globe svg { transform: rotate(var(--tilt)) scale(1.03) }
 .globe::after {
   content: '';
-  background: radial-gradient(circle at 32% 23%, #fff6, transparent 32%, #10113208 46%, #070a34a6 76%, #fff4 96%);
+  background: radial-gradient(circle at 32% 23%, #fff5, transparent 32%, #10113208 46%, #070a3466 74%, #fff4 96%);
   box-shadow: inset 1px 1px 2px #fffe, inset -1px -1px 3px #b7deff99;
 }
-.stage-0 .globe {
-  filter: saturate(.35) brightness(.87);
-  box-shadow: none;
-}
-.stage-1 .globe { box-shadow: 0 0 0 1px #99eaff99, 0 0 13px color-mix(in srgb, var(--planet) 44%, transparent) }
-.stage-2 .globe { box-shadow: 0 0 0 1px #b5ffcf, 0 0 15px #55f5af80 }
+.stage-0 .globe { box-shadow: none }
+.stage-1 .globe { box-shadow: 0 0 0 1px #8feeff99, 0 0 12px #3ebaea70 }
+.stage-2 .globe { box-shadow: 0 0 0 1px #afffc9, 0 0 14px #55f5af73 }
 .stage-3 .globe { box-shadow: 0 0 0 1px #ffcd89, 0 0 16px #ff994e80 }
-.stage-3 .globe svg, .stage-4 .globe svg { transform: rotate(calc(var(--tilt) / 3)) }
-.stage-3 .globe::after, .stage-4 .globe::after {
-  background: radial-gradient(circle at 34% 28%, #fff3, transparent 38%, #070a3422 61%, #070a34aa 79%, #fff3 95%);
-}
 .stage-4 .globe { box-shadow: 0 0 0 2px #fff5a6, 0 0 18px #70e5ffbf }
-.sphere .near-ring, .sphere .far-ring { overflow: visible }
+.sphere .planet-ring, .sphere .satellite { overflow: visible }
 .world {
   align-items: center;
   gap: 5px;

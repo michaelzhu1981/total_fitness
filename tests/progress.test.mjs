@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { add, awards } from '../static/model.js'
 import { unlocked } from '../static/trophies.js'
+import { sphere } from '../static/planet-art.js'
 import { galaxy, matchups } from '../static/progress.js'
 import { inscription, duelHistory, sky, worldDetail } from '../static/trophy-view.js'
 
@@ -123,4 +124,21 @@ test('planet artwork follows each stage in the overview, detail and five-stage p
     assert.equal(new Set(surfaces.slice(1)).size, 5)
     assert.equal(surfaces[0], surfaces[p.stage + 1])
   }
+})
+
+test('each planet retains its own surface at every stage, and only Uranus has rings', () => {
+  const planets = galaxy([], {})
+  const identities = new Set()
+  for (const p of planets) {
+    const surface = sphere(p, 0).match(/<g class="surface-[^>]+>([\s\S]+)<\/g>\s*<g transform=/)[1]
+    assert.ok(surface.trim() && !surface.includes('undefined'))
+    identities.add(surface)
+    for (let stage = 0; stage <= 4; stage++) {
+      const art = sphere(p, stage)
+      assert.ok(art.includes(surface))
+      assert.equal(art.includes('class="planet-ring"'), p.name === '天王星')
+      assert.equal(art.includes('class="satellite"'), stage === 4)
+    }
+  }
+  assert.equal(identities.size, 6)
 })

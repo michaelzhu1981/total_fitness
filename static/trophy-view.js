@@ -9,7 +9,7 @@ export function sky(planets) {
   return `<section class="card galaxy"><div class="between"><h2>专属肌肉星系</h2>
     <span>${complete ? icon('cup', 16) + ' 银河系主宰' : '已点亮 ' + lit + ' / 6'}</span></div>
     <div class="orbits">${planets.map((p, i) => button('planet:' + i,
-      sphere(p) + `<b>${p.part}</b><small>${stages[p.stage]}<span>${p.sets} 组</span></small>`, 'planet', p.name + ' · ' + p.part + ' · ' + stages[p.stage] + ' · ' + p.sets + ' 组')).join('')}</div>
+      sphere(p) + `<b>${p.part}<span>${p.name}</span></b><small>${stages[p.stage]}<span>${p.sets} 组</span></small>`, 'planet', p.name + ' · ' + p.part + ' · ' + stages[p.stage] + ' · ' + p.sets + ' 组')).join('')}</div>
     <small>点选星球查看详情 · ${complete ? '六颗星球均已达到星际文明' : '全部满级可获得「银河系主宰」'}</small></section>`
 }
 

@@ -68,18 +68,18 @@ export function matchups(logs, mode, active) {
 }
 
 const worlds = [
-  ['火星', '胸部', '#ff784b', -16],
-  ['海王星', '背部', '#4d9dff', 12],
-  ['木星', '腿部', '#ffb464', -6],
-  ['金星', '肩部', '#ffe682', 17],
-  ['天王星', '手臂', '#b38aff', -21],
-  ['月球', '核心', '#bfd9f9', 4],
+  ['mars', '火星', '胸部', '#ff784b', -16],
+  ['neptune', '海王星', '背部', '#4d9dff', 12],
+  ['jupiter', '木星', '腿部', '#ffb464', -6],
+  ['venus', '金星', '肩部', '#ffe682', 17],
+  ['uranus', '天王星', '手臂', '#b38aff', -21],
+  ['moon', '月球', '核心', '#bfd9f9', 4],
 ]
 export const stages = ['荒芜', '海洋', '绿洲', '城市', '星际文明']
 export const milestones = [0, 30, 100, 300, 800]
 
 export function galaxy(logs, catalog) {
-  const planets = worlds.map(([name, part, color, tilt]) => ({ name, part, color, tilt, sets: 0, moves: new Map() }))
+  const planets = worlds.map(([key, name, part, color, tilt]) => ({ key, name, part, color, tilt, sets: 0, moves: new Map() }))
   const byPart = new Map(planets.map(p => [p.part, p]))
   byPart.set('小腿', byPart.get('腿部'))
   byPart.set('腹部', byPart.get('核心'))
