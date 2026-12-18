@@ -1160,6 +1160,22 @@ textarea {
 .plain {
   height: 34px;
 }
+.weight-record {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.weight-record span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #62656b;
+}
+.weight-record svg {
+  color: var(--accent);
+}
 .setrow {
   grid-template-columns: 40px 1fr 1fr 40px;
   text-align: center;

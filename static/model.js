@@ -30,6 +30,18 @@ export function adjustSets(item, delta) {
 }
 export const completed = (p) => p.items.flatMap((i) => i.rows.filter((r) => r.done))
 export const volume = (p) => sum(completed(p), (r) => (r.kg ?? 0) * r.reps)
+export function maxWeight(logs, exerciseId) {
+  let best = null
+  for (const log of logs) {
+    for (const item of log.items) {
+      if (item.id !== exerciseId) continue
+      for (const { done, kg } of item.rows) {
+        if (done && kg != null && (best === null || kg > best)) best = kg
+      }
+    }
+  }
+  return best
+}
 export function initial() {
   return { name: '训练者', active: null, dates: {}, logs: [], plans: [] }
 }

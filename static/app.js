@@ -20,6 +20,7 @@ import {
   maxSets,
   completed,
   volume,
+  maxWeight,
   initial,
   planTemplates,
   newPlan,
@@ -769,7 +770,8 @@ function setRow(r, i) {
 function training() {
   const a = state.active,
     item = a.items[a.index],
-    x = catalog[item.id]
+    x = catalog[item.id],
+    best = maxWeight(state.logs, item.id)
   return (
     heading(
       a.name,
@@ -784,6 +786,10 @@ function training() {
     `<div class="layout training"><section class="card">
     <div class="between">${title(x.name, x.en)}<b>${a.index + 1} / ${a.items.length}</b></div>${player(x)}</section>
     <aside><section class="card"><div class="between"><h2>逐组记录</h2><b id="count"></b></div>
+      <div class="between weight-record">
+        <span>${I('cup', 16)} 历史最高重量</span>
+        ${best === null ? '<small>暂无记录</small>' : `<b>${best} kg</b>`}
+      </div>
       <div class="setrow"><small>组次</small><small>重量 kg</small><small>次数</small><small>完成</small></div>
       <div id="set-rows">${item.rows.map(setRow).join('')}</div>
       <div class="between set-controls">

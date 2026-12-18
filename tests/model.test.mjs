@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { initial, planTemplates, newPlan, week, begin, sets, adjustSets, scheduled, completed, volume, awards, weekday, add } from '../static/model.js'
+import { initial, planTemplates, newPlan, week, begin, sets, adjustSets, scheduled, completed, volume, maxWeight, awards, weekday, add } from '../static/model.js'
 
 test('new accounts have no plans and drafts never modify the templates or calendar', () => {
   const state = initial()
@@ -105,6 +105,20 @@ test('weekly schedule respects an inclusive end date and explicit overrides', ()
   assert.deepEqual(scheduled(state,'2026-01-24'),[p])
 })
 
+test('max weight uses completed sets for the same exercise across saved workouts', () => {
+  const logs = [
+    { items: [
+      { id: 1, rows: [{ done: true, kg: 20 }, { done: true, kg: 22.5 }, { done: false, kg: 30 }] },
+      { id: 2, rows: [{ done: true, kg: 80 }] },
+    ] },
+    { items: [{ id: 1, rows: [{ done: true, kg: 21 }] }] },
+  ]
+  assert.equal(maxWeight(logs, 1), 22.5)
+  assert.equal(maxWeight(logs, 2), 80)
+  assert.equal(maxWeight(logs, 3), null)
+  assert.equal(maxWeight(logs.slice(1), 1), 21)
+})
+
 test('sets missing weight count towards attendance but do not establish weight records', () => {
   const logs = ['2026-01-01','2026-01-02','2026-01-03'].map((date,i) => ({
     date, minutes:null, items:[{id:1,rows:[{done:true, kg:i===2 ? 0 : null, reps:8+i}]}],
@@ -114,4 +128,6 @@ test('sets missing weight count towards attendance but do not establish weight r
   assert.equal(progress.level,0)
   assert.equal(progress.fifty,3)
   assert.equal(volume(logs[0]),0)
+  assert.equal(maxWeight(logs.slice(0, 2), 1), null)
+  assert.equal(maxWeight(logs, 1), 0)
 })
