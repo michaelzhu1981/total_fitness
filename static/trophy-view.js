@@ -66,9 +66,19 @@ function ladder(track, unit, reached) {
     ${s.art || ''}<b>${s.rank}</b><small>${s.goal} ${unit}</small></li>`).join('')}</ol>`
 }
 
-export function rankedMedal(x, art) {
+export function medal(x) {
+  const art = x.sprite
+    ? `<span class="medal medal-${x.sprite}"></span>`
+    : `<img class="medal medal-icon" src="/trophies/${x.key}.png" alt="">`
   if (!x.tier) return art
   return `<span class="regalia tier-${x.tier}">${art}<span class="rank-stars" aria-hidden="true">${'✦'.repeat(x.tier)}</span></span>`
+}
+
+export function earnedShelf(earned, total) {
+  return `<div class="between earned-heading"><b>已获得</b><small>${earned.length} / ${total} 枚</small></div>
+    ${earned.length ? `<div class="earned-grid">${earned.map(x => button('award:' + x.key,
+      medal(x) + `<span>${x.name}</span>`, '', [x.name, x.rank, x.earnedOn + ' 获得'].filter(Boolean).join(' · ')
+    )).join('')}</div>` : '<small>完成并保存一组训练，获得第一枚奖杯。</small>'}`
 }
 
 export function evolution(x) {

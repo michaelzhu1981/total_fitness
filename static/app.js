@@ -1,6 +1,6 @@
 import { esc, button } from './html.js'
 import { galaxy, matchups } from './progress.js'
-import { sky, worldDetail, challenge, liveChallenge, duelHistory, evolution, inscription, rankedMedal } from './trophy-view.js'
+import { sky, worldDetail, challenge, liveChallenge, duelHistory, evolution, inscription, medal, earnedShelf } from './trophy-view.js'
 import { collections } from './trophy-data.js'
 import { unlocked } from './trophies.js'
 import { api, startSession, logout } from './auth.js'
@@ -289,10 +289,6 @@ const formatStat = (n) => n.toLocaleString('zh-CN', { maximumFractionDigits: 2 }
 let opponent = 'last',
   prizeFilter = 'all',
   revealPrizes = false
-const medal = (x) => rankedMedal(x,
-  x.sprite
-    ? `<span class="medal medal-${x.sprite}"></span>`
-    : `<img class="medal medal-icon" src="/trophies/${x.key}.png" alt="">`)
 
 function progressBar(x) {
   const goal = x.track?.[x.tier]?.goal ?? x.goal
@@ -310,11 +306,12 @@ function prizeCount(x) {
 
 function prizes() {
   const a = awards(state.logs)
-  const recent = a.filter((x) => x.won).sort((x, y) => y.earnedOn.localeCompare(x.earnedOn))
+  const earned = a.filter((x) => x.won).sort((x, y) => y.earnedOn.localeCompare(x.earnedOn))
   const next = a.filter(x => !x.won && !x.hidden).sort((x, y) => y.n / y.goal - x.n / x.goal)
-  const preview = recent.slice(0, 2).concat(next, recent.slice(2)).slice(0, 3)
+  const preview = earned.slice(0, 2).concat(next, earned.slice(2)).slice(0, 3)
   return `<section class="card awards"><div class="between"><h2>我的奖杯</h2>${button('go:trophies', '查看全部' + I('right', 14), 'link')}</div>
-    <div class="badges">${preview.map((x) => button('award:' + x.key, medal(x) + `<b>${x.name}</b><small>${prizeCount(x)}</small>`)).join('')}</div></section>`
+    <div class="badges">${preview.map((x) => button('award:' + x.key, medal(x) + `<b>${x.name}</b><small>${prizeCount(x)}</small>`)).join('')}</div>
+    ${earnedShelf(earned, a.length)}</section>`
 }
 function trophyCard(x) {
   const next = x.track?.[x.tier]

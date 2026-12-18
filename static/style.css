@@ -1037,6 +1037,30 @@ aside {
 .badges small {
   text-wrap: balance;
 }
+.earned-heading {
+  margin: 18px 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.earned-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 16px 4px;
+  margin: 0 -4px;
+}
+.earned-grid button {
+  flex-direction: column;
+  font-size: 12px;
+}
+.earned-grid .medal {
+  width: 46px;
+}
+.earned-grid .rank-stars {
+  font-size: 8px;
+  line-height: 11px;
+  padding: 1px 4px;
+}
 @media (max-width: 370px) {
   .badges small {
     font-size: 12px;
