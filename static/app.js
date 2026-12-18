@@ -1,3 +1,6 @@
+import { esc, button } from './html.js'
+import { galaxy, matchups } from './progress.js'
+import { sky, worldDetail, challenge, liveChallenge, duelHistory, evolution, inscription, rankedMedal } from './trophy-view.js'
 import { collections } from './trophy-data.js'
 import { unlocked } from './trophies.js'
 import { api, startSession, logout } from './auth.js'
@@ -34,13 +37,6 @@ import {
 const $ = (s) => document.querySelector(s)
 const main = $('main'),
   dialog = $('dialog')
-const esc = (s) =>
-  String(s ?? '').replace(
-    /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;', "'": '&#39;' })[c],
-  )
-const button = (action, body, cls = '', label = '') =>
-  `<button type="button" data-do="${action}" class="${cls}" ${label ? 'aria-label="' + esc(label) + '" title="' + esc(label) + '"' : ''}>${body}</button>`
 const icon = (action, name, label, cls = 'round', size = 18) => button(action, I(name, size), cls, label)
 const pages = {
   home: ['dumbbell', '训练计划', 'Training Plans'],
@@ -290,15 +286,23 @@ function weekCard() {
     )}</div></section>`
 }
 const formatStat = (n) => n.toLocaleString('zh-CN', { maximumFractionDigits: 2 })
-let prizeFilter = 'all',
+let opponent = 'last',
+  prizeFilter = 'all',
   revealPrizes = false
-const medal = (x) =>
+const medal = (x) => rankedMedal(x,
   x.sprite
     ? `<span class="medal medal-${x.sprite}"></span>`
-    : `<img class="medal medal-icon" src="/trophies/${x.key}.png" alt="">`
+    : `<img class="medal medal-icon" src="/trophies/${x.key}.png" alt="">`)
 
+function progressBar(x) {
+  const goal = x.track?.[x.tier]?.goal ?? x.goal
+  return `<progress aria-label="${x.name}${x.tier ? '进化' : '解锁'}进度" value="${Math.min(x.n, goal)}" max="${goal}"></progress>`
+}
 function prizeCount(x) {
-  if (x.repeatable && x.won) return '达成 ' + x.n + ' 次'
+  if (x.tier) {
+    const next = x.track[x.tier]
+    return formatStat(x.n) + (next ? ' / ' + formatStat(next.goal) : '') + ' ' + x.unit + (next ? '' : ' · 满阶')
+  }
   if (x.won) return '已解锁'
   if (x.goal === 1) return '待解锁'
   return formatStat(x.n) + ' / ' + formatStat(x.goal) + ' ' + x.unit
@@ -313,15 +317,19 @@ function prizes() {
     <div class="badges">${preview.map((x) => button('award:' + x.key, medal(x) + `<b>${x.name}</b><small>${prizeCount(x)}</small>`)).join('')}</div></section>`
 }
 function trophyCard(x) {
+  const next = x.track?.[x.tier]
+  const goal = !x.tier ? x.text : next
+    ? '距' + next.rank + '还差 ' + formatStat(next.goal - x.n) + ' ' + x.unit
+    : '已达最高阶'
   return button(
     'award:' + x.key,
     `
     <div class="between badge-top"><span>${collections[x.type]}</span>
-      ${x.won ? '<span class="success">' + I('check', 14) + ' 已解锁</span>' : x.hidden ? '<span>' + I('lock', 13) + ' 隐藏</span>' : I('lock', 14)}
+      ${x.won ? '<span class="success">' + I('check', 14) + ' ' + (x.rank || '已解锁') + '</span>' : x.hidden ? '<span>' + I('lock', 13) + ' 隐藏</span>' : I('lock', 14)}
     </div>
-    ${medal(x)}${title(x.name, x.en)}<p>${x.text}</p>
-    <progress aria-label="${x.name}进度" value="${Math.min(x.n, x.goal)}" max="${x.goal}"></progress>
-    <small>${x.won && !x.repeatable ? x.earnedOn : prizeCount(x)}</small>`,
+    ${medal(x)}${title(x.name, x.en)}<p>${goal}</p>
+    ${progressBar(x)}
+    <small>${x.won && !x.track ? x.earnedOn : prizeCount(x)}</small>`,
     'card award prize' + (x.won ? ' won' : ''),
   )
 }
@@ -332,12 +340,14 @@ function trophies() {
     ['all', '全部'],
     ['won', '已解锁'],
     ['locked', '未解锁'],
+    ['growth', '可进化'],
     ...Object.entries(collections),
   ]
   const picked = a.filter(
     (x) =>
       prizeFilter === 'all' ||
       prizeFilter === x.type ||
+      (prizeFilter === 'growth' && x.track) ||
       (prizeFilter === 'won' && x.won) ||
       (prizeFilter === 'locked' && !x.won),
   )
@@ -346,6 +356,7 @@ function trophies() {
   const counter = `<div class="prize-score">${I('cup', 21)}<b>${earned} / ${a.length}</b> 已解锁</div>`
   return (
     heading('我的奖杯', 'Trophies', counter) +
+    `<div class="trophy-overview">${sky(galaxy(state.logs, catalog))}${challenge(opponent, matchups(state.logs, opponent), catalog)}</div>` +
     `<div class="filters prize-filters">${choices.map(([id, text]) => button('prizeFilter:' + id, text, id === prizeFilter ? 'chosen' : '')).join('')}</div>
     <div class="between trophy-summary"><small>共 ${picked.length} 枚${concealed ? '，其中 ' + concealed + ' 枚隐藏' : ''}</small>
       ${visible.length && picked.some(x => x.hidden && !x.won) ? button('reveal', I(revealPrizes ? 'x' : 'lock', 14) + (revealPrizes ? '收起隐藏奖杯' : '显示隐藏奖杯'), 'link') : ''}</div>
@@ -374,10 +385,10 @@ function prizeDetail(x) {
         .join('')}</div>`
     : ''
   modal(`<h2>奖杯详情</h2><div class="award prize-detail">${medal(x)}${title(x.name, x.en)}<p>${x.text}</p>
-    <progress aria-label="解锁进度" value="${Math.min(x.n, x.goal)}" max="${x.goal}"></progress>
+    ${progressBar(x)}
     <b>${prizeCount(x)}</b>${earned}
     ${stamps}<p class="prize-hint">${x.won && x.key === 'wave' ? '🐳 来自深海的回信　今天的浪花我收到了，下次训练见！' : x.hint}</p>
-    <small>${collections[x.type]}${x.hidden ? ' · 隐藏奖杯' : ''}${x.repeatable ? ' · 可重复' : ''}</small></div>${details}`)
+    <small>${collections[x.type]}${x.hidden ? ' · 隐藏奖杯' : ''}${x.repeatable ? ' · 可重复' : ''}</small></div>${evolution(x)}${inscription(x, catalog)}${details}`)
 }
 
 const muscles = [
@@ -661,6 +672,13 @@ function pickerOptions(q = '') {
   )
 }
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'opponent') {
+    opponent = e.target.value
+    if (page === 'training') updateChallenge()
+    else $('.duel').outerHTML = challenge(opponent, matchups(state.logs, opponent), catalog)
+    $('#opponent').focus({ preventScroll: true })
+    return
+  }
   const key = e.target.dataset.filter
   if (key) {
     opts[key] = e.target.value
@@ -803,6 +821,7 @@ function training() {
         <span>${I('cup', 16)} 历史最高重量</span>
         ${best === null ? '<small>暂无记录</small>' : `<b>${best} kg</b>`}
       </div>
+      <div class="live-duel">${liveChallenge(opponent, matchups(state.logs, opponent, a))}</div>
       <div class="setrow"><small>组次</small><small>重量 kg</small><small>次数</small><small>完成</small></div>
       <div id="set-rows">${item.rows.map(setRow).join('')}</div>
       <div class="between set-controls">
@@ -821,7 +840,11 @@ function training() {
     </aside></div>`
   )
 }
+function updateChallenge() {
+  $('.live-duel').innerHTML = liveChallenge(opponent, matchups(state.logs, opponent, state.active))
+}
 function updateSetProgress(item) {
+  updateChallenge()
   $('.training aside .option.accent b').textContent = item.rows.filter((r) => r.done).length + ' / ' + item.sets
   tick()
   save()
@@ -900,13 +923,25 @@ document.addEventListener('submit', (e) => {
     go('home')
   }
   if (form.id === 'finish') {
-    const before = awards(state.logs)
+    const previous = state.logs
+    const before = awards(previous)
     const a = state.active
-    state.logs.push({ ...a, elapsed: elapsed(a), since: null, minutes, note: values.note })
+    state.logs = [...previous, { ...a, elapsed: elapsed(a), since: null, minutes, note: values.note }]
     day = a.date
     state.active = null
     const won = unlocked(before, awards(state.logs))
-    save(won.length ? '解锁奖杯 · ' + won.join('、') : '训练已保存')
+    const rewards = won.length ? ['奖杯 · ' + won.join('、')] : []
+    const victories = matchups(state.logs, opponent).filter(r => r.date === a.date && r.delta > 0)
+    if (victories.length) {
+      const priorWins = matchups(previous, opponent).filter(r => r.date === a.date && r.delta > 0).length
+      if (victories.length > priorWins) rewards.push('超越对手 ' + (victories.length - priorWins) + ' 次')
+    }
+    const planets = galaxy(state.logs, catalog)
+    const prior = galaxy(previous, catalog)
+    const evolved = planets.filter((p, i) => p.stage > prior[i].stage)
+    if (evolved.length) rewards.push('星球成长 · ' + evolved.map(p => p.name).join('、'))
+    if (evolved.length && planets.every(p => !p.next)) rewards.push('银河系主宰')
+    save(rewards.join(' ｜ ') || '训练已保存')
     go('calendar')
   }
   if (form.id === 'profile') {
@@ -945,6 +980,7 @@ document.addEventListener('input', (e) => {
   else if (t.validity.valid) {
     const a = state.active
     a.items[a.index].rows[i][key] = Number(t.value)
+    updateChallenge()
     save()
   }
 })
@@ -1113,6 +1149,12 @@ document.addEventListener('click', (e) => {
       btn.classList.add('chosen')
       break
     }
+    case 'planet':
+      modal(worldDetail(galaxy(state.logs, catalog)[id], catalog))
+      break
+    case 'duels':
+      modal(duelHistory(opponent, matchups(state.logs, opponent), catalog))
+      break
     case 'award':
       prizeDetail(awards(state.logs).find(x => x.key === v))
       break

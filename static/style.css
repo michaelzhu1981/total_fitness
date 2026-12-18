@@ -1031,6 +1031,17 @@ aside {
   grid-template-columns: repeat(3, 1fr);
   margin: 20px -6px 0;
 }
+.badges button {
+  justify-content: flex-start;
+}
+.badges small {
+  text-wrap: balance;
+}
+@media (max-width: 370px) {
+  .badges small {
+    font-size: 12px;
+  }
+}
 .badges button,
 .award {
   display: flex;
@@ -2588,7 +2599,7 @@ video[hidden] {
   }
   .prize-filters {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
   }
   .prize-filters button {
@@ -2614,4 +2625,253 @@ video[hidden] {
   color: #b53810;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Muscle galaxy and personal challenges */
+.trophy-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.galaxy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  background:
+    radial-gradient(ellipse at 80% 135%, #55448f, transparent 62%),
+    radial-gradient(ellipse at 14% 0%, #234368, transparent 55%), #10162e;
+}
+.galaxy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(1px 1px at 31px 22px, #fff9, transparent) 0 0 / 67px 53px,
+    radial-gradient(1.6px 1.6px at 10px 35px, #ffd8b788, transparent) 0 0 / 139px 71px,
+    radial-gradient(1px 1px at 1px 1px, #bbe1ff, transparent) 0 0 / 43px 37px;
+}
+.galaxy .between span, .galaxy small {
+  font-size: 12px;
+  color: #d0d9f4;
+}
+.orbits {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 22px -8px 18px;
+}
+.orbits::before, .orbits::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 12% -14% 20%;
+  border: 1px solid #cfdaff21;
+  border-radius: 50%;
+  transform: rotate(-5deg);
+}
+.orbits::after {
+  inset: -18% -18% 36%;
+  transform: rotate(6deg);
+}
+.planet {
+  container-type: inline-size;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+.planet:hover { color: white }
+.planet small span { white-space: nowrap }
+.planet small span::before { content: " · " }
+@container (max-width: 103px) {
+  .planet small span { display: block }
+  .planet small span::before { content: none }
+}
+.sphere {
+  display: block;
+  position: relative;
+  width: clamp(44px, 4.9vw, 68px);
+  aspect-ratio: 1;
+  margin: 0 auto 11px;
+  color: var(--planet);
+  transition: transform .25s;
+}
+.planet:is(:focus-visible, :hover) .sphere { transform: translateY(-4px) scale(1.05) }
+.sphere svg, .globe, .globe::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.globe, .globe::after { border-radius: 50% }
+.globe {
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--planet), white 24%), var(--planet) 54%, #232046 105%);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--planet) 38%, transparent);
+}
+.globe svg { transform: rotate(var(--tilt)) scale(1.03) }
+.globe::after {
+  content: '';
+  background: radial-gradient(circle at 32% 23%, #fff6, transparent 32%, #10113208 46%, #070a34a6 76%, #fff4 96%);
+  box-shadow: inset 1px 1px 2px #fffe, inset -1px -1px 3px #b7deff99;
+}
+.stage-0 .globe {
+  filter: saturate(.35) brightness(.87);
+  box-shadow: none;
+}
+.stage-1 .globe { box-shadow: 0 0 0 1px #99eaff99, 0 0 13px color-mix(in srgb, var(--planet) 44%, transparent) }
+.stage-2 .globe { box-shadow: 0 0 0 1px #b5ffcf, 0 0 15px #55f5af80 }
+.stage-3 .globe { box-shadow: 0 0 0 1px #ffcd89, 0 0 16px #ff994e80 }
+.stage-3 .globe svg, .stage-4 .globe svg { transform: rotate(calc(var(--tilt) / 3)) }
+.stage-3 .globe::after, .stage-4 .globe::after {
+  background: radial-gradient(circle at 34% 28%, #fff3, transparent 38%, #070a3422 61%, #070a34aa 79%, #fff3 95%);
+}
+.stage-4 .globe { box-shadow: 0 0 0 2px #fff5a6, 0 0 18px #70e5ffbf }
+.sphere .near-ring, .sphere .far-ring { overflow: visible }
+.world {
+  align-items: center;
+  gap: 5px;
+  padding: 26px 12px 18px;
+  border-radius: 14px;
+}
+.world .sphere { width: 108px }
+.world + .ladder { margin: 20px 0 }
+.world + .ladder .sphere {
+  width: min(60%, 40px);
+  margin: 6px auto 10px;
+}
+.world + .ladder .globe { box-shadow: 0 0 0 1px #14213b22 }
+.world + .ladder li:last-child .sphere { filter: drop-shadow(0 1px 2px #3e326973) }
+.world ~ .summary span { white-space: nowrap }
+.duel {
+  display: grid;
+  gap: 13px;
+  font-size: 14px;
+}
+.duel p { font-size: 14px; margin: 5px 0 }
+#opponent {
+  width: auto;
+  border-radius: 8px;
+  font-size: 13px;
+  padding: 7px;
+  cursor: pointer;
+}
+.live-duel, .bout {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.live-duel {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.live-duel small, .duel small { font-size: 12px; color: #646873 }
+.live-duel > small { margin-top: 6px }
+.match {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.match small { font-size: 12px }
+.match strong { font-size: 13px }
+.bout .match b { font-size: 18px }
+.live-duel .match { padding-top: 7px; border-top: 1px solid var(--line) }
+
+/* Trophy ranks, milestones and first-unlock journal */
+.regalia {
+  position: relative;
+  display: inline-block;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--metal), 0 3px 16px color-mix(in srgb, var(--metal) 32%, transparent);
+  margin: 0 auto;
+}
+.regalia .medal { border-radius: 50% }
+.regalia > .rank-stars {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  padding: 1px 5px;
+  line-height: 14px;
+  font-size: 10px;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--metal);
+}
+.tier-1 { --metal: #ac744d }
+.tier-2 { --metal: #3985c7 }
+.tier-3 { --metal: #8651cb }
+.tier-4 { --metal: #c5750c }
+.tier-5 { --metal: #b82e65 }
+.tier-4, .tier-5 {
+  outline: 1px dashed var(--metal);
+  outline-offset: 4px;
+}
+.tier-5 > .rank-stars { background: linear-gradient(110deg, #972886, #cb6d0c) }
+.evolution, .engraving {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  font-size: 14px;
+}
+.evolution h3 { margin: 0 }
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0;
+  gap: 4px;
+  margin: 13px 0;
+  list-style: none;
+}
+.ladder li {
+  color: #727582;
+  border-top: 4px solid #dedfe5;
+  padding-top: 6px;
+  font-size: 13px;
+  text-align: center;
+}
+.ladder small { color: inherit; font-size: 11px }
+.ladder .reached { border-color: var(--accent); color: var(--ink) }
+.engraving {
+  border: 1px solid #ead9b7;
+  color: #815419;
+  background: linear-gradient(120deg, #fffaef, #f9efdb);
+}
+.engraving p, .engraving small { color: #785931 }
+.engraving p { margin: 10px 0 0 }
+.engraving q {
+  display: block;
+  margin: 10px 0 4px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+@media (max-width: 900px) {
+  .trophy-overview { grid-template-columns: 1fr; gap: 12px }
+  .duel { grid-template-columns: 1fr 1fr; align-items: center }
+  .duel .between:first-child, .duel > small { grid-column: 1 / -1 }
+  .duel .bout, .duel p { grid-column: 2; grid-row: 2 }
+}
+@media (max-width: 620px) {
+  .orbits { grid-template-columns: repeat(3, 1fr); gap: 16px 0; margin: 16px -6px }
+  .sphere { width: 46px; margin-bottom: 7px }
+  .duel { display: flex; flex-direction: column; align-items: stretch; gap: 10px }
+  .galaxy > small, .planet small { font-size: 11px }
+  .live-duel .between { flex-wrap: wrap; gap: 6px }
+  .ladder li { font-size: 12px }
+  .evolution { padding: 12px 8px }
+  .evolution h3, .evolution > small { margin-inline: 6px }
 }

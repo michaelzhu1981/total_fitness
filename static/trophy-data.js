@@ -68,3 +68,18 @@ export const challenges = [
   badge('secret', 'duet', '默契双打', 'Perfect Duet', '同场两种动作的次数变化完全一致', 1, '对',
     '两个动作各完成至少两组，次数顺序相同且有变化。例如两个动作都做了 10、8、8 次。', { sprite: 'silver' }),
 ]
+
+// Each track starts at the original unlock goal. Bounded and one-off feats stay one-off.
+export const ranks = ['初阶', '稀有', '史诗', '传说', '神话']
+export const upgrades = {
+  fifty: [200, 500, 1000, 5000],
+  echo: [3000, 10000, 30000, 100000],
+  journal: [30, 60, 120, 365],
+  perfect: [10, 30, 60, 120],
+  flame: [12, 18, 24, 36],
+  orbit: [6, 12, 24, 48],
+  compass: [30, 50, 100, 200],
+  level: [5, 15, 30, 100],
+  specialist: [400, 600, 1000, 2000],
+  crew: [1000, 2000, 5000, 10000],
+}
