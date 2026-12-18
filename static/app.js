@@ -1,7 +1,8 @@
 import { collections } from './trophy-data.js'
 import { unlocked } from './trophies.js'
 import { api, startSession, logout } from './auth.js'
-import { avatar, avatarEditor, setupAvatar } from './avatar.js'
+import { applyTheme, themePicker, setupThemePicker } from './themes.js'
+import { avatar, avatarEditor, setupPhotos } from './avatar.js'
 import { icon as I } from './icons.js'
 import { sortableRows } from './sortable.js'
 import {
@@ -50,7 +51,8 @@ const pages = {
 let state,
   username,
   avatarVersion,
-  pendingAvatar,
+  coverVersion,
+  pendingPhotos = {},
   version,
   all,
   catalog,
@@ -93,27 +95,32 @@ function notify(text) {
 }
 function save(message) {
   const snapshot = JSON.stringify(state)
-  const change = pendingAvatar
+  const photos = { ...pendingPhotos }
   unsaved = true
   queue = queue
     .then(async () => {
       const response = await api('/api/data', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: '{"version":' + version + ',"state":' + snapshot +
-          (change === undefined ? '' : ',"avatar":' + JSON.stringify(change)) + '}',
+        body: '{"state":' + snapshot + ',' + JSON.stringify({ version, ...photos }).slice(1),
       })
       if (!response.ok)
         throw Error(
           response.status === 409 ? '其他页面已更改记录，请刷新后重试' : '无法保存，请检查连接后重试',
         )
       version = (await response.json()).version
-      if (change !== undefined) {
-        avatarVersion = change ? version : null
-        if (pendingAvatar === change) pendingAvatar = undefined
+      for (const [key, value] of Object.entries(photos)) {
+        if (pendingPhotos[key] === value) delete pendingPhotos[key]
+      }
+      if ('avatar' in photos) {
+        avatarVersion = photos.avatar ? version : null
         $('.user .avatar').outerHTML = avatar(avatarVersion)
       }
-      if (snapshot === JSON.stringify(state) && pendingAvatar === undefined) unsaved = false
+      if ('cover' in photos) {
+        coverVersion = photos.cover ? version : null
+        if (!$('#profile')) applyTheme(state, coverVersion)
+      }
+      if (snapshot === JSON.stringify(state) && !Object.keys(pendingPhotos).length) unsaved = false
       if (message) notify(message)
     })
     .catch((e) => {
@@ -136,10 +143,12 @@ async function init() {
     username = data.username
     version = data.version
     avatarVersion = data.hasAvatar ? version : null
+    coverVersion = data.hasCover ? version : null
     all = data.exercises
     catalog = Object.fromEntries(all.map((i) => [i.id, i]))
     state = data.state || initial()
     if (!data.state) state.name = username
+    applyTheme(state, coverVersion)
     selected = state.active?.id || scheduled(state, today())[0]?.id || plan()?.id
     render()
     if (!data.state) save()
@@ -160,7 +169,11 @@ function modal(body, wide = false) {
   content.scrollTop = 0
 }
 function close() {
-  $('#profile')?.disposeAvatar()
+  const profile = $('#profile')
+  if (profile) {
+    applyTheme(state, coverVersion)
+    profile.disposePhotos()
+  }
   dialog.close()
   dialog.innerHTML = ''
 }
@@ -199,7 +212,7 @@ function render() {
     .join('')
   const pending = scheduled(state, today()).filter((p) => !logs(today()).some((l) => l.id === p.id))
   $('.top').innerHTML =
-    `<a href="#home" class="brand"><img src="/logo.svg" alt="">Total Fitness</a><nav>${nav}</nav>
+    `<a href="#home" class="brand"><span class="brand-mark"></span>Total Fitness</a><nav>${nav}</nav>
     <div class="tools">${icon('alerts', 'bell', '训练提醒', 'bell ' + (pending.length ? 'dot' : ''), 22)}
     ${button('profile', avatar(avatarVersion) + I('down', 15), 'user', '个人设置')}</div>`
   main.innerHTML =
@@ -899,9 +912,15 @@ document.addEventListener('submit', (e) => {
   if (form.id === 'profile') {
     if (!values.name.trim()) return notify('请填写昵称')
     if (form.querySelector('button[type=submit]').disabled) return
-    const change = form.avatarChange()
-    if (change !== undefined) pendingAvatar = change
+    Object.assign(pendingPhotos, form.photoChanges())
     state.name = values.name.trim()
+    state.theme = values.theme
+    state.palette = values.palette
+    state.cover = values.cover
+    state.menCover = values.menCover
+    state.dopamineCover = values.dopamineCover
+    state.themeColor = values.themeColor
+    state.customCover = values.customCover
     save('个人设置已保存')
     close()
   }
@@ -1107,12 +1126,18 @@ document.addEventListener('click', (e) => {
       break
     case 'profile':
       modal(
-        `<h2>个人设置</h2><form id="profile">${avatarEditor(avatarVersion)}
+        `<h2>个人设置</h2><form id="profile"><div class="profile-details">${avatarEditor(avatarVersion)}
         <p>当前账号 · ${esc(username)}<br>累计训练 ${state.logs.length} 次 · ${totalTime(state.logs)}</p>
-        ${input('name', '昵称', state.name)}<button type="submit" class="primary full">保存</button></form>
-        ${button('logout', I('signout', 16) + '退出登录', 'outline full')}`,
+        ${input('name', '昵称', state.name)}
+        <div class="cover-preview"><small>封面预览</small><div></div></div></div>
+        <div class="appearance">${themePicker(state, coverVersion)}</div>
+        <div class="profile-actions">
+          ${button('logout', I('signout', 16) + '退出登录', 'outline')}
+          <button type="submit" class="primary">保存</button>
+        </div></form>`,
+        true,
       )
-      setupAvatar($('#profile'))
+      setupPhotos($('#profile'), setupThemePicker($('#profile'), coverVersion))
       break
     case 'logout':
       btn.disabled = true

@@ -27,29 +27,56 @@ export function avatarEditor(version) {
   </div>`
 }
 
-// The original photo stays local. Only a square canvas snapshot is sent on save.
-export function setupAvatar(form) {
-  const find = (s) => form.querySelector(s)
-  const fileInput = find('#avatar-file')
-  const choose = find('#choose-avatar')
-  const reset = find('#reset-avatar')
-  const preview = find('.avatar-original')
+export function coverEditor(version) {
+  return `<div class="cover-editor">
+    <div class="cover-actions">
+      <button type="button" class="outline" id="choose-cover">${icon('camera', 17)}<span>${version ? '更换封面' : '上传封面'}</span></button>
+      <button type="button" id="reset-cover" ${version ? '' : 'hidden'}>移除照片</button>
+    </div>
+    <input type="file" id="cover-file" hidden accept="image/jpeg,image/png,image/webp">
+    <small>JPG、PNG、WebP · 最大 10 MB</small>
+    <div class="cover-original"></div>
+    <canvas hidden width="1500" height="500" tabindex="0" aria-label="封面预览，拖动或使用方向键调整位置"></canvas>
+    <div class="avatar-zoom" hidden>
+      <small>拖动调整位置</small>
+      ${icon('minus', 15)}<input type="range" aria-label="缩放封面" value="1" min="1" max="3" step="0.05">${icon('plus', 15)}
+    </div>
+    <small role="alert"></small>
+  </div>`
+}
+
+// Original files stay local. Upload only the canvas snapshots on save.
+export function setupPhotos(form, onPreview) {
+  const editors = ['avatar', 'cover'].map(kind => setupCrop(form, kind, onPreview))
+  form.photoChanges = () => Object.fromEntries(editors
+    .filter(editor => editor.changed()).map(editor => [editor.kind, editor.snapshot()]))
+  form.disposePhotos = () => editors.forEach(editor => editor.dispose())
+}
+
+function setupCrop(form, kind, onPreview) {
+  const editor = form.querySelector('.' + kind + '-editor')
+  const find = (s) => editor.querySelector(s)
+  const fileInput = find('input[type=file]')
+  const choose = find('#choose-' + kind)
+  const reset = find('#reset-' + kind)
+  const preview = find('.' + kind + '-original')
+  const label = kind === 'avatar' ? '头像' : '封面'
   const canvas = find('canvas')
   const ctx = canvas.getContext('2d')
   const slider = find('input[type=range]')
   const error = find('[role=alert]')
-  const size = canvas.width
+  const { width, height } = canvas
   let photo, drag, x, y
 
   function draw(dx = 0, dy = 0) {
-    const scale = size * Number(slider.value) / Math.min(photo.width, photo.height)
+    const scale = Number(slider.value) * Math.max(width / photo.width, height / photo.height)
     const w = photo.width * scale, h = photo.height * scale
-    x = Math.max((size - w) / 2, Math.min((w - size) / 2, x + dx))
-    y = Math.max((size - h) / 2, Math.min((h - size) / 2, y + dy))
+    x = Math.max((width - w) / 2, Math.min((w - width) / 2, x + dx))
+    y = Math.max((height - h) / 2, Math.min((h - height) / 2, y + dy))
     ctx.fillStyle = '#fff'
-    ctx.fillRect(0, 0, size, size)
+    ctx.fillRect(0, 0, width, height)
     ctx.imageSmoothingQuality = 'high'
-    ctx.drawImage(photo, (size - w) / 2 + x, (size - h) / 2 + y, w, h)
+    ctx.drawImage(photo, (width - w) / 2 + x, (height - h) / 2 + y, w, h)
   }
 
   function update() {
@@ -58,10 +85,14 @@ export function setupAvatar(form) {
     canvas.hidden = find('.avatar-zoom').hidden = !photo
     preview.hidden = Boolean(photo)
     reset.hidden = !photo
-    choose.querySelector('span').textContent = photo ? '更换头像' : '上传头像'
+    choose.querySelector('span').textContent = (photo ? '更换' : '上传') + label
     error.textContent = ''
     if (photo) draw()
-    else preview.innerHTML = avatar(null)
+    else if (kind === 'avatar') preview.innerHTML = avatar(null)
+    if (kind === 'cover') {
+      form.querySelector('.builtin-cover').hidden = Boolean(photo)
+      onPreview()
+    }
   }
 
   choose.onclick = () => fileInput.click()
@@ -82,7 +113,7 @@ export function setupAvatar(form) {
       error.textContent = '图片不能超过 10 MB'
       return
     }
-    const save = find('button[type=submit]')
+    const save = form.querySelector('button[type=submit]')
     save.disabled = choose.disabled = reset.disabled = true
     try {
       const image = await createImageBitmap(file)
@@ -93,7 +124,8 @@ export function setupAvatar(form) {
     } catch {
       error.textContent = '无法读取图片，请换一张重试'
     } finally {
-      save.disabled = choose.disabled = reset.disabled = false
+      choose.disabled = reset.disabled = false
+      save.disabled = Boolean(form.querySelector('#choose-cover:disabled, #choose-avatar:disabled'))
     }
   }
   slider.oninput = () => draw()
@@ -103,7 +135,7 @@ export function setupAvatar(form) {
   }
   canvas.onpointermove = (event) => {
     if (drag?.pointerId !== event.pointerId) return
-    const factor = size / canvas.clientWidth
+    const factor = width / canvas.clientWidth
     draw((event.clientX - drag.clientX) * factor, (event.clientY - drag.clientY) * factor)
     drag = event
   }
@@ -114,6 +146,10 @@ export function setupAvatar(form) {
     event.preventDefault()
     draw(...move)
   }
-  form.avatarChange = () => photo ? canvas.toDataURL('image/png').split(',')[1] : photo
-  form.disposeAvatar = () => photo?.close()
+  return {
+    kind,
+    changed: () => photo !== undefined,
+    snapshot: () => photo ? canvas.toDataURL('image/png').split(',')[1] : null,
+    dispose: () => photo?.close(),
+  }
 }

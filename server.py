@@ -157,14 +157,14 @@ def integer(value, low, high=2**53-1):
     require(type(value) is int and low <= value <= high)
 
 
-def decode_avatar(value):
-    """Only accept a bounded 256px PNG from the profile canvas."""
+def decode_photo(value, width, height):
+    """Accept only the fixed-size PNG produced by the corresponding profile canvas."""
     if value is None:
         return None
-    require(isinstance(value, str) and len(value) <= 512 * 1024)
+    require(isinstance(value, str) and len(value) <= 6 * width * height + 128 * 1024)
     png = base64.b64decode(value, validate=True)
     require(png.startswith(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR"))
-    require(png[16:24] == (256).to_bytes(4, "big") * 2)
+    require(png[16:24] == width.to_bytes(4, "big") + height.to_bytes(4, "big"))
     require(png[24:29] in (b"\x08\x06\0\0\0", b"\x08\x02\0\0\0"))
     # Check chunk lengths and checksums before bounded decompression of RGB(A) rows.
     offset = 8
@@ -184,13 +184,13 @@ def decode_avatar(value):
         offset = end + 4
     else:
         raise ValueError("Missing PNG end")
-    stride = 1 + 256 * (4 if png[25] == 6 else 3)
+    stride = 1 + width * (4 if png[25] == 6 else 3)
     stream = zlib.decompressobj()
     try:
-        pixels = stream.decompress(compressed, stride * 256 + 1)
+        pixels = stream.decompress(compressed, stride * height + 1)
     except zlib.error as exc:
         raise ValueError("Invalid PNG") from exc
-    require(stream.eof and not stream.unused_data and len(pixels) == stride * 256)
+    require(stream.eof and not stream.unused_data and len(pixels) == stride * height)
     require(all(f <= 4 for f in pixels[::stride]))
     return png
 
@@ -232,6 +232,15 @@ def validate(state, ids):
                     integer(row["reps"], 1, 200)
 
     require(isinstance(state, dict) and state["name"].strip())
+    require(state.get("theme", "classic") in ("classic", "women", "custom"))
+    require(re.fullmatch(r"#[0-9a-fA-F]{6}", state.get("themeColor", "#147a70")))
+    require(state.get("customCover", "row") in (
+        "row", "sprint", "boxing", "ropes", "warrior", "stretch", "twist", "pilates",
+        "dance", "yoga", "ball", "tennis"))
+    require(state.get("palette", "maillard") in ("maillard", "dopamine"))
+    require(state.get("menCover", "row") in ("row", "sprint", "boxing", "ropes"))
+    require(state.get("cover", "warrior") in ("warrior", "stretch", "twist", "pilates"))
+    require(state.get("dopamineCover", "dance") in ("dance", "yoga", "ball", "tennis"))
     require(all(isinstance(state[k], list) for k in ("plans", "logs")))
     plan_ids = {p["id"] for p in state["plans"]}
     require(len(plan_ids) == len(state["plans"]))
@@ -305,11 +314,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond({"account": user[0] if user else None})
             if path == "/api/exercises":
                 return self.respond({"exercises": list(listing(db))})
-            if path == "/api/avatar":
+            if path in ("/api/avatar", "/api/cover"):
                 user = self.account(db)
                 if not user:
                     return
-                row = db.execute("SELECT png FROM account_avatar WHERE account=?", (user[0],)).fetchone()
+                table = "account_avatar" if path == "/api/avatar" else "account_cover"
+                row = db.execute(f"SELECT png FROM {table} WHERE account=?", (user[0],)).fetchone()
                 if not row:
                     return self.respond({}, status=404)
                 return self.respond(row[0], "image/png")
@@ -317,11 +327,12 @@ class Handler(BaseHTTPRequestHandler):
                 user = self.account(db)
                 if not user:
                     return
-                version, data, avatar = db.execute("""
-                    SELECT version,state,EXISTS(SELECT 1 FROM account_avatar WHERE account=accounts.id)
+                version, data, avatar, cover = db.execute("""
+                    SELECT version,state,EXISTS(SELECT 1 FROM account_avatar WHERE account=accounts.id),
+                        EXISTS(SELECT 1 FROM account_cover WHERE account=accounts.id)
                     FROM accounts WHERE id=?""", (user[0],)).fetchone()
                 return self.respond(dict(version=version, state=json.loads(data), exercises=list(listing(db,user[0])),
-                                         account=user[0], username=user[1], hasAvatar=bool(avatar)))
+                                         account=user[0], username=user[1], hasAvatar=bool(avatar), hasCover=bool(cover)))
             match = re.fullmatch(r"/(media|api/video)/(\d{1,7})\.(mp4|jpg)", path)
             if match:
                 source, ident, ext = match.groups()
@@ -456,17 +467,19 @@ class Handler(BaseHTTPRequestHandler):
                 if not user:
                     return
                 validate(state, {r[0] for r in db.execute("SELECT id FROM exercise")})
-                if "avatar" in data:
-                    avatar = decode_avatar(data["avatar"])
+                photos = {}
+                for key, dimensions in (("avatar", (256, 256)), ("cover", (1500, 500))):
+                    if key in data:
+                        photos[key] = decode_photo(data[key], *dimensions)
                 changed = db.execute("UPDATE accounts SET version=version+1,state=? WHERE id=? AND version=?",
                                      (json.dumps(state, ensure_ascii=False, allow_nan=False), user[0], int(data["version"])))
                 if not changed.rowcount:
                     return self.respond({"error": "版本冲突，请刷新后再试"}, status=409)
-                if "avatar" in data:
-                    if avatar is None:
-                        db.execute("DELETE FROM account_avatar WHERE account=?", (user[0],))
+                for key, photo in photos.items():
+                    if photo is None:
+                        db.execute(f"DELETE FROM account_{key} WHERE account=?", (user[0],))
                     else:
-                        db.execute("REPLACE INTO account_avatar(account,png) VALUES(?,?)", (user[0], avatar))
+                        db.execute(f"REPLACE INTO account_{key}(account,png) VALUES(?,?)", (user[0], photo))
                 version = db.execute("SELECT version FROM accounts WHERE id=?", (user[0],)).fetchone()[0]
         except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
             return self.respond({"error": "训练数据格式不正确"}, status=400)

@@ -39,6 +39,9 @@ def initialize(db):
         CREATE TABLE IF NOT EXISTS account_avatar(
             account INTEGER PRIMARY KEY REFERENCES accounts(id), png BLOB NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS account_cover(
+            account INTEGER PRIMARY KEY REFERENCES accounts(id), png BLOB NOT NULL
+        );
     """)
     db.execute("DELETE FROM sessions WHERE expires<=?", (int(time.time()),))
 

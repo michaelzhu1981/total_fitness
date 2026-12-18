@@ -1,8 +1,10 @@
 import base64
 import json
+import struct
 import tempfile
 import threading
 import unittest
+import zlib
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -10,10 +12,29 @@ from contextlib import closing
 import server
 
 
+def cover_fixture():
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
+    header = struct.pack(">IIBBBBB", 1500, 500, 8, 2, 0, 0, 0)
+    rows = bytes((1 + 3 * 1500) * 500)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+            + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+
+
 class ServiceTest(unittest.TestCase):
     def test_empty_plan_list_allows_profile_but_not_dangling_schedules(self):
         state = dict(name="新用户", plans=[], logs=[], dates={}, active=None)
         server.validate(state, set())
+        server.validate(dict(state, theme="classic"), set())
+        with self.assertRaises(ValueError):
+            server.validate(dict(state, theme="unknown"), set())
+        with self.assertRaises(ValueError):
+            server.validate(dict(state, theme="women", cover="unknown"), set())
+        server.validate(dict(state, theme="custom", customCover="ball", themeColor="#FFab01"), set())
+        for field, value in [("palette", "unknown"), ("menCover", "dance"), ("dopamineCover", "row"),
+                             ("themeColor", "red"), ("themeColor", "#12xy12"), ("customCover", "unknown")]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                server.validate({**state, field: value}, set())
         state["dates"]["2026-12-15"] = 1
         with self.assertRaises(ValueError):
             server.validate(state, set())
@@ -91,14 +112,19 @@ class ServiceTest(unittest.TestCase):
                         "AAAAAACAGwEtAAGey8LtAAAAAElFTkSuQmCC"
                     )
                     endpoint = url.replace("/data", "/avatar")
-                    first = dict(version=0, state=journal, avatar=avatar)
+                    cover_url = url.replace("/data", "/cover")
+                    cover = cover_fixture()
+                    first = dict(version=0, state=journal, avatar=avatar, cover=base64.b64encode(cover).decode())
                     self.assertEqual(write(first)["version"], 1)
                     with self.assertRaises(HTTPError) as conflict:
-                        write(dict(first, avatar=None))
+                        write(dict(first, avatar=None, cover=None))
                     self.assertEqual(conflict.exception.code, 409)
                     with self.assertRaises(HTTPError) as invalid_avatar:
                         write(dict(first, version=1, avatar=avatar[:-8]))
                     self.assertEqual(invalid_avatar.exception.code, 400)
+                    with self.assertRaises(HTTPError) as invalid_cover:
+                        write(dict(first, version=1, cover=avatar, avatar=None))
+                    self.assertEqual(invalid_cover.exception.code, 400)
                     # Existing plans can retain their old subtitle alongside single-name plans.
                     journal["plans"].append(dict(plan, id=2))
                     del plan["en"]
@@ -106,13 +132,20 @@ class ServiceTest(unittest.TestCase):
                     session = dict(plan, index=0, date=plan["start"], since=None, elapsed=32000,
                                    items=[dict(item, rows=[row])])
                     journal["active"] = session
+                    journal["theme"] = "women"
+                    journal["cover"] = "stretch"
                     write(dict(version=1, state=journal))
                     journal["active"] = None
+                    journal.update(palette="dopamine", menCover="boxing", dopamineCover="tennis")
                     journal["logs"].append(session)
                     write(dict(version=2, state=journal))
                     server.initialize()
                     self.assertEqual(json.load(get())["state"], journal)
                     self.assertTrue(json.load(get())["hasAvatar"])
+                    self.assertTrue(json.load(get())["hasCover"])
+                    response = get(cover_url)
+                    self.assertEqual(response.headers["Cache-Control"], "no-store")
+                    self.assertEqual(response.read(), cover)
                     response = get(endpoint)
                     self.assertEqual(response.headers["Cache-Control"], "no-store")
                     self.assertEqual(response.read(), base64.b64decode(avatar))
@@ -130,6 +163,10 @@ class ServiceTest(unittest.TestCase):
                     data = json.load(get(url, second))
                     self.assertIsNone(data["state"])
                     self.assertFalse(data["hasAvatar"])
+                    self.assertFalse(data["hasCover"])
+                    with self.assertRaises(HTTPError) as hidden_cover:
+                        get(cover_url, second)
+                    self.assertEqual(hidden_cover.exception.code, 404)
                     with self.assertRaises(HTTPError) as missing:
                         get(endpoint, second)
                     self.assertEqual(missing.exception.code, 404)
@@ -154,6 +191,12 @@ class ServiceTest(unittest.TestCase):
                     with self.assertRaises(HTTPError) as removed:
                         get(endpoint)
                     self.assertEqual(removed.exception.code, 404)
+                    self.assertEqual(get(cover_url).read(), cover)
+                    write(dict(state=journal, version=4, cover=None))
+                    self.assertFalse(json.load(get())["hasCover"])
+                    with self.assertRaises(HTTPError) as removed_cover:
+                        get(cover_url)
+                    self.assertEqual(removed_cover.exception.code, 404)
                 finally:
                     http.shutdown()
                     thread.join()
@@ -181,7 +224,7 @@ class ServiceTest(unittest.TestCase):
                     def session(cookie):
                         return json.load(urlopen(Request(base + "session", headers={"Cookie":cookie})))["account"]
 
-                    for endpoint in ["data", "video/9.mp4", "avatar"]:
+                    for endpoint in ["data", "video/9.mp4", "avatar", "cover"]:
                         with self.assertRaises(HTTPError) as denied:
                             urlopen(base + endpoint)
                         self.assertEqual(denied.exception.code, 401)
