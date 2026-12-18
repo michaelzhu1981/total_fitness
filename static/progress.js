@@ -76,7 +76,7 @@ const worlds = [
   ['moon', '月球', '核心', '#bfd9f9', 4],
 ]
 export const stages = ['荒芜', '海洋', '绿洲', '城市', '星际文明']
-export const milestones = [0, 30, 100, 300, 800]
+export const milestones = [0, 50, 300, 800, 1600]
 
 export function galaxy(logs, catalog) {
   const planets = worlds.map(([key, name, part, color, tilt]) => ({ key, name, part, color, tilt, sets: 0, moves: new Map() }))

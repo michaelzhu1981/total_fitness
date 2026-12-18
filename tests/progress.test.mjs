@@ -85,35 +85,35 @@ test('galaxy counts each completed set once and recomputes stages, contributions
   const first = log(1, move(0, 1), move(1, 25), move(2, 96), move(6, 4), move(3, 300), inactive,
     move(5, 24), move(7, 100), move(8, 1))
   const worlds = galaxy([first], catalog)
-  assert.deepEqual(worlds.map(x => x.stage), [0,0,2,3,0,0])
+  assert.deepEqual(worlds.map(x => x.stage), [0,0,1,2,0,0])
   assert.deepEqual(worlds[2].moves, [[2,96],[6,4]])
   assert.equal(worlds[5].part, '核心')
-  assert.equal(worlds[5].next, 30)
+  assert.equal(worlds[5].next, 50)
   assert.match(sky(worlds), /已点亮 2 \/ 6/)
-  const all = galaxy([log(2, ...catalog.map((_, i) => move(i, 800)))], catalog)
+  const all = galaxy([log(2, ...catalog.map((_, i) => move(i, 1600)))], catalog)
   assert.ok(all.every(p => !p.next))
   assert.doesNotMatch(sky(all), /已点亮/)
   assert.ok(galaxy([], catalog).every(p => p.stage === 0))
 })
 
-test('all six planets light up at 30 sets and advance only at the new thresholds', () => {
+test('all six planets light up at 50 sets and advance only at the new thresholds', () => {
   const catalog = ['胸部','背部','腿部','肩部','手臂','腹部'].map(part => ({ part, name: part }))
   const worlds = n => galaxy([log(0, ...catalog.map((_, i) => move(i, n)))], catalog)
-  assert.match(worldDetail(worlds(0)[0], catalog), /保存 30 组/)
-  assert.match(sky(worlds(29)), /已点亮 0 \/ 6/)
-  assert.match(sky(worlds(30)), /已点亮 6 \/ 6/)
-  for (const [stage, goal] of [30, 100, 300, 800].entries()) {
+  assert.match(worldDetail(worlds(0)[0], catalog), /保存 50 组/)
+  assert.match(sky(worlds(49)), /已点亮 0 \/ 6/)
+  assert.match(sky(worlds(50)), /已点亮 6 \/ 6/)
+  for (const [stage, goal] of [50, 300, 800, 1600].entries()) {
     assert.ok(worlds(goal - 1).every(p => p.stage === stage && p.next === goal))
     assert.ok(worlds(goal).every(p => p.stage === stage + 1))
     assert.match(worldDetail(worlds(goal - 1)[0], catalog), /再完成 1 组/)
   }
-  assert.match(sky(worlds(799)), /已点亮 6 \/ 6/)
-  assert.match(sky(worlds(800)), /六颗星球均已达到星际文明/)
+  assert.match(sky(worlds(1599)), /已点亮 6 \/ 6/)
+  assert.match(sky(worlds(1600)), /六颗星球均已达到星际文明/)
 })
 
 test('planet artwork follows each stage in the overview, detail and five-stage preview', () => {
   const catalog = ['胸部','背部','腿部','肩部','手臂','腹部'].map(part => ({ part, name: part }))
-  const worlds = galaxy([log(0, ...[0,30,100,300,800,99].map((n, i) => move(i, n)))], catalog)
+  const worlds = galaxy([log(0, ...[0,50,300,800,1600,299].map((n, i) => move(i, n)))], catalog)
   const grid = sky(worlds)
   const stagesOf = html => [...html.matchAll(/class="sphere stage-(\d)"/g)].map(m => Number(m[1]))
   assert.deepEqual(stagesOf(grid), [0,1,2,3,4,1])
