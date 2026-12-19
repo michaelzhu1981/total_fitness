@@ -4,6 +4,7 @@ import { sky, worldDetail, challenge, liveChallenge, duelHistory, evolution, ins
 import { collections } from './trophy-data.js'
 import { unlocked } from './trophies.js'
 import { api, startSession, logout } from './auth.js'
+import { mergeTraining, putJournal } from './journal.js'
 import { applyTheme, themePicker, setupThemePicker } from './themes.js'
 import { avatar, avatarEditor, setupPhotos } from './avatar.js'
 import { icon as I } from './icons.js'
@@ -50,6 +51,9 @@ let state,
   coverVersion,
   pendingPhotos = {},
   version,
+  confirmed,
+  uncertain,
+  conflict,
   all,
   catalog,
   selected,
@@ -60,6 +64,7 @@ let state,
   keyword = '',
   noticeTimer,
   queue = Promise.resolve(),
+  pendingSave,
   unsaved = false
 const plan = () => state.plans.find((p) => p.id === selected) || state.plans[0]
 const duration = (log) => log.minutes == null ? '时长未记录' : log.minutes + ' 分钟'
@@ -90,40 +95,115 @@ function notify(text) {
   noticeTimer = setTimeout(() => ($('#notice').textContent = ''), 3000)
 }
 function save(message) {
-  const snapshot = JSON.stringify(state)
-  const photos = { ...pendingPhotos }
   unsaved = true
-  queue = queue
-    .then(async () => {
-      const response = await api('/api/data', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: '{"state":' + snapshot + ',' + JSON.stringify({ version, ...photos }).slice(1),
-      })
-      if (!response.ok)
-        throw Error(
-          response.status === 409 ? '其他页面已更改记录，请刷新后重试' : '无法保存，请检查连接后重试',
-        )
-      version = (await response.json()).version
-      for (const [key, value] of Object.entries(photos)) {
-        if (pendingPhotos[key] === value) delete pendingPhotos[key]
-      }
-      if ('avatar' in photos) {
-        avatarVersion = photos.avatar ? version : null
-        $('.user .avatar').outerHTML = avatar(avatarVersion)
-      }
-      if ('cover' in photos) {
-        coverVersion = photos.cover ? version : null
-        if (!$('#profile')) applyTheme(state, coverVersion)
-      }
-      if (snapshot === JSON.stringify(state) && !Object.keys(pendingPhotos).length) unsaved = false
-      if (message) notify(message)
-    })
-    .catch((e) => {
-      notify(e.message || '保存失败')
-      $('.error').hidden = false
-    })
+  if (pendingSave) {
+    if (message) pendingSave.message = message
+    return queue
+  }
+  const job = pendingSave = { message }
+  // Read the latest inputs when the queued write starts. Never replay an old
+  // queued snapshot on top of a newer version obtained during reconciliation.
+  queue = queue.then(async () => {
+    pendingSave = null
+    if (conflict) return
+    if (unsaved) await flushJournal()
+    if (job.message && !unsaved) notify(job.message)
+  }).catch((error) => {
+    notify(error.message || '保存失败')
+    $('.error').hidden = false
+  })
   return queue
+}
+
+async function flushJournal() {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const snapshot = JSON.stringify(state)
+    const photos = { ...pendingPhotos }
+    let result
+    try {
+      result = await putJournal(api, version, snapshot, photos)
+    } catch (error) {
+      uncertain = Object.keys(photos).length ? null : snapshot
+      throw error
+    }
+    const { current } = result
+    if (current) {
+      const known = JSON.stringify(current.state)
+      const match = known === confirmed || (current.version === version + 1 && known === uncertain)
+      const merge = match ? null : mergeTraining(JSON.parse(confirmed), state, current.state)
+      if (Object.keys(pendingPhotos).length || (!match && (!merge || merge.conflicts.length))) {
+        conflict = current
+        $('.error').textContent = '有修改未保存，点击核对版本'
+        $('.error').hidden = false
+        notify('已保留本页修改，请核对版本')
+        return
+      }
+      adoptVersion(current, merge?.merged ?? state)
+      continue
+    }
+    version = result.version
+    confirmed = snapshot
+    uncertain = null
+    for (const [key, value] of Object.entries(photos)) {
+      if (pendingPhotos[key] === value) delete pendingPhotos[key]
+    }
+    if ('avatar' in photos) {
+      avatarVersion = photos.avatar ? version : null
+      $('.user .avatar').outerHTML = avatar(avatarVersion)
+    }
+    if ('cover' in photos) {
+      coverVersion = photos.cover ? version : null
+      if (!$('#profile')) applyTheme(state, coverVersion)
+    }
+    unsaved = snapshot !== JSON.stringify(state) || Boolean(Object.keys(pendingPhotos).length)
+    if (!unsaved) $('.error').hidden = true
+    return
+  }
+  throw Error('记录仍在变化，请稍后重试')
+}
+
+function adoptVersion(current, next) {
+  version = current.version
+  confirmed = JSON.stringify(current.state)
+  uncertain = null
+  avatarVersion = current.hasAvatar ? version : null
+  coverVersion = current.hasCover ? version : null
+  if (next === state) return
+  const focused = document.activeElement.closest('#set-rows [data-field]')
+  const row = focused?.closest('[data-idx]').dataset.idx
+  state = next
+  if (!$('#profile')) applyTheme(state, coverVersion)
+  render()
+  if (focused) $(`#set-rows [data-idx="${row}"] [data-field="${focused.dataset.field}"]`)?.focus({ preventScroll: true })
+}
+
+function reviewConflict() {
+  const merge = !Object.keys(pendingPhotos).length && mergeTraining(JSON.parse(confirmed), state, conflict.state)
+  if (!merge) {
+    modal(`<h2>记录版本不同</h2><p>训练、计划或个人设置已有变化，无法安全合并。请先下载本页副本，核对后再载入服务器记录。载入会放弃本页未保存的修改。</p>
+      ${button('downloadDraft', '下载本页副本', 'primary full')}
+      ${button('loadRemote', '放弃本页修改，载入服务器记录', 'danger full')}`)
+    return
+  }
+  const labels = { kg: '重量 (kg)', reps: '次数', done: '完成状态' }
+  const display = value => typeof value === 'boolean' ? (value ? '已完成' : '未完成') : value
+  modal(`<h2>核对训练记录</h2><p>请选择冲突项的记录。其他组的修改会自动合并。</p>
+    <form id="resolve">${merge.conflicts.map(({ id, set, key, local, remote }, i) =>
+      `<label>${esc(catalog[id].name)} · 第 ${set} 组 · ${labels[key]}
+        <select name="${i}"><option value="local">本页 · ${display(local)}</option><option value="remote">服务器 · ${display(remote)}</option></select>
+      </label>`).join('')}<button class="primary full">合并并保存</button></form>`)
+  $('#resolve').onsubmit = event => {
+    event.preventDefault()
+    const choices = new FormData(event.target)
+    merge.conflicts.forEach(({ key, local, target }, i) => {
+      if (choices.get(String(i)) === 'local') target[key] = local
+    })
+    close()
+    const current = conflict
+    conflict = null
+    adoptVersion(current, merge.merged)
+    save('已合并并保存')
+  }
 }
 window.addEventListener('beforeunload', (e) => {
   if (unsaved) {
@@ -138,6 +218,7 @@ async function init() {
     $('header').hidden = false
     username = data.username
     version = data.version
+    confirmed = JSON.stringify(data.state)
     avatarVersion = data.hasAvatar ? version : null
     coverVersion = data.hasCover ? version : null
     all = data.exercises
@@ -212,7 +293,7 @@ function render() {
     <div class="tools">${icon('alerts', 'bell', '训练提醒', 'bell ' + (pending.length ? 'dot' : ''), 22)}
     ${button('profile', avatar(avatarVersion) + I('down', 15), 'user', '个人设置')}</div>`
   main.innerHTML =
-    `<button class="error" data-do="retry" ${$('.error')?.hidden !== false ? 'hidden' : ''}>部分更改未保存，点击重试</button>` +
+    `<button class="error" data-do="retry" ${$('.error')?.hidden !== false ? 'hidden' : ''}>${conflict ? '有修改未保存，点击核对版本' : '部分更改未保存，点击重试'}</button>` +
     (state.active && page !== 'training'
       ? button('resume', I('clock', 17) + ' 继续训练 · ' + esc(state.active.name) + I('right', 15), 'resume')
       : '') +
@@ -1003,8 +1084,23 @@ document.addEventListener('click', (e) => {
       close()
       break
     case 'retry':
-      $('.error').hidden = true
-      save('已保存')
+      if (conflict) reviewConflict()
+      else save('已保存')
+      break
+    case 'downloadDraft': {
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(new Blob([JSON.stringify({ state, ...pendingPhotos }, null, 2)], { type: 'application/json' }))
+      link.download = 'total-fitness-' + today() + '.json'
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+      break
+    }
+    case 'loadRemote':
+      confirmAction('确定放弃本页未保存的修改并载入服务器记录？', 'loadRemoteNow')
+      break
+    case 'loadRemoteNow':
+      unsaved = false
+      location.reload()
       break
     case 'plans':
       plans()
@@ -1264,7 +1360,12 @@ document.addEventListener('click', (e) => {
       scrollTo(0, 0)
       break
     case 'finish':
-      finish()
+      queue.then(() => {
+        if (page !== 'training' || state.active !== a || dialog.open) return
+        if (conflict) reviewConflict()
+        else if (unsaved) notify('请先重试保存逐组记录')
+        else finish()
+      })
       break
     case 'discard':
       confirmAction('确定放弃本次训练？当前组数和计时将被清除。', 'discardNow')

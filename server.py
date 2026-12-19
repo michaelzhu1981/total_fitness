@@ -256,6 +256,14 @@ def validate(state, ids):
         require(state["active"]["id"] in plan_ids)
 
 
+def journal_snapshot(db, account):
+    version, data, avatar, cover = db.execute("""
+        SELECT version,state,EXISTS(SELECT 1 FROM account_avatar WHERE account=accounts.id),
+            EXISTS(SELECT 1 FROM account_cover WHERE account=accounts.id)
+        FROM accounts WHERE id=?""", (account,)).fetchone()
+    return dict(version=version, state=json.loads(data), hasAvatar=bool(avatar), hasCover=bool(cover))
+
+
 class Handler(BaseHTTPRequestHandler):
     def respond(self, content, mime="application/json", status=200, headers=None):
         if mime == "application/json":
@@ -327,12 +335,8 @@ class Handler(BaseHTTPRequestHandler):
                 user = self.account(db)
                 if not user:
                     return
-                version, data, avatar, cover = db.execute("""
-                    SELECT version,state,EXISTS(SELECT 1 FROM account_avatar WHERE account=accounts.id),
-                        EXISTS(SELECT 1 FROM account_cover WHERE account=accounts.id)
-                    FROM accounts WHERE id=?""", (user[0],)).fetchone()
-                return self.respond(dict(version=version, state=json.loads(data), exercises=list(listing(db,user[0])),
-                                         account=user[0], username=user[1], hasAvatar=bool(avatar), hasCover=bool(cover)))
+                return self.respond(dict(**journal_snapshot(db, user[0]), exercises=list(listing(db,user[0])),
+                                         account=user[0], username=user[1]))
             match = re.fullmatch(r"/(media|api/video)/(\d{1,7})\.(mp4|jpg)", path)
             if match:
                 source, ident, ext = match.groups()
@@ -474,7 +478,10 @@ class Handler(BaseHTTPRequestHandler):
                 changed = db.execute("UPDATE accounts SET version=version+1,state=? WHERE id=? AND version=?",
                                      (json.dumps(state, ensure_ascii=False, allow_nan=False), user[0], int(data["version"])))
                 if not changed.rowcount:
-                    return self.respond({"error": "版本冲突，请刷新后再试"}, status=409)
+                    # No rows changed. Release the write lock before sending the current journal.
+                    db.rollback()
+                    current = journal_snapshot(db, user[0])
+                    return self.respond({"error": "版本冲突", "current": current}, status=409)
                 for key, photo in photos.items():
                     if photo is None:
                         db.execute(f"DELETE FROM account_{key} WHERE account=?", (user[0],))

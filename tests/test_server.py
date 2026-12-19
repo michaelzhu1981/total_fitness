@@ -119,6 +119,9 @@ class ServiceTest(unittest.TestCase):
                     with self.assertRaises(HTTPError) as conflict:
                         write(dict(first, avatar=None, cover=None))
                     self.assertEqual(conflict.exception.code, 409)
+                    self.assertEqual(conflict.exception.headers["Cache-Control"], "no-store")
+                    self.assertEqual(json.load(conflict.exception)["current"],
+                                     dict(version=1, state=journal, hasAvatar=True, hasCover=True))
                     with self.assertRaises(HTTPError) as invalid_avatar:
                         write(dict(first, version=1, avatar=avatar[:-8]))
                     self.assertEqual(invalid_avatar.exception.code, 400)
@@ -178,6 +181,7 @@ class ServiceTest(unittest.TestCase):
                         urlopen(Request(url, json.dumps(first).encode(), method="PUT",
                                         headers={**second, "X-TF-Account":"1", "Content-Type":"application/json"}))
                     self.assertEqual(stale_tab.exception.code, 401)
+                    self.assertNotIn("current", json.load(stale_tab.exception))
                     self.assertIsNone(json.load(get(url,second))["state"])
                     urlopen(Request(target,headers=headers,method="DELETE"))
                     self.assertEqual(json.load(get())["state"],journal)
