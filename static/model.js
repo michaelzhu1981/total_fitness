@@ -66,6 +66,12 @@ export function scheduled(state, s) {
   return state.plans.filter((p) => s >= p.start && (!p.end || s <= p.end) && p.days.includes(weekday(s)))
 }
 export { evaluate as awards }
+function trainingItem(item) {
+  return {
+    ...item,
+    rows: Array.from({ length: item.sets }, () => ({ reps: item.reps, kg: 0, done: false })),
+  }
+}
 export function begin(plan, now = new Date()) {
   return {
     ...structuredClone(plan),
@@ -74,11 +80,36 @@ export function begin(plan, now = new Date()) {
     index: 0,
     since: now.getTime(),
     elapsed: 0,
-    items: plan.items.map((i) => ({
-      ...i,
-      rows: Array.from({ length: i.sets }, () => ({ reps: i.reps, kg: 0, done: false })),
-    })),
+    items: plan.items.map(trainingItem),
   }
+}
+
+function updatePosition(session, current) {
+  // Even identical exercises can swap places. Prevent merging their rows by position across tabs.
+  session.orderVersion = (session.orderVersion ?? 0) + 1
+  const index = session.items.indexOf(current)
+  session.index = index < 0 ? Math.min(session.index, session.items.length - 1) : index
+}
+export function addExercise(session, item) {
+  const current = session.items[session.index]
+  session.items.push(trainingItem(item))
+  updatePosition(session, current)
+}
+export function removeExercise(session, index) {
+  const { items } = session
+  if (items.length <= 1 || !items[index]) return false
+  const current = items[session.index]
+  items.splice(index, 1)
+  updatePosition(session, current)
+  return true
+}
+export function reorderExercise(session, from, to) {
+  const { items } = session
+  if (from === to || !items[from] || !items[to]) return false
+  const current = items[session.index]
+  items.splice(to, 0, ...items.splice(from, 1))
+  updatePosition(session, current)
+  return true
 }
 export const elapsed = (a) => a.elapsed + (a.since ? Math.max(0, Date.now() - a.since) : 0)
 export const clock = (ms) => pad(Math.floor(ms / 60000)) + ':' + pad(Math.floor(ms / 1000) % 60)

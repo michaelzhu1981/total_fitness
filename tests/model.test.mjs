@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { initial, planTemplates, newPlan, week, begin, sets, adjustSets, scheduled, completed, volume, maxWeight, awards, weekday, add } from '../static/model.js'
+import { initial, planTemplates, newPlan, week, begin, sets, adjustSets, scheduled, completed, volume, maxWeight, awards, weekday, add, addExercise, removeExercise, reorderExercise } from '../static/model.js'
 
 test('new accounts have no plans and drafts never modify the templates or calendar', () => {
   const state = initial()
@@ -42,6 +42,56 @@ test('session set changes preserve the plan and copy only weight and reps', () =
   assert.equal(session.items[1].sets, 4)
   assert.equal(sets(plan), 20)
   assert.equal(begin(plan).items[0].rows.length, 4)
+})
+
+test('adding and moving a repeated exercise keeps the selected occurrence and its sets', () => {
+  const plan = newPlan(planTemplates[0])
+  const original = structuredClone(plan)
+  const session = begin(plan)
+  const first = session.items[0]
+  session.since = null
+  session.elapsed = 13000
+  Object.assign(first.rows[0], { kg: 34.5, reps: 9, done: true })
+  addExercise(session, { id: first.id, sets: 2, reps: 8 })
+  const added = session.items.at(-1)
+  assert.equal(session.index, 0)
+  assert.equal(sets(session), 22)
+  assert.deepEqual(added.rows, Array(2).fill({ kg: 0, reps: 8, done: false }))
+  assert.notEqual(added.rows[0], added.rows[1])
+  assert.equal(reorderExercise(session, 6, 0), true)
+  assert.equal(session.index, 1)
+  assert.equal(session.items[0], added)
+  assert.equal(reorderExercise(session, 1, 6), true)
+  assert.equal(session.index, 6)
+  assert.equal(session.items[6], first)
+  assert.equal(volume(session), 310.5)
+  assert.equal(session.since, null)
+  assert.equal(session.elapsed, 13000)
+  assert.deepEqual(plan, original)
+})
+
+test('removal keeps the current exercise or selects its next or previous neighbor', () => {
+  const plan = newPlan(planTemplates[0])
+  const session = begin(plan)
+  const [first, current, next] = session.items
+  session.index = 1
+  first.rows[0].done = current.rows[0].done = true
+  assert.equal(removeExercise(session, 5), true)
+  assert.equal(session.index, 1)
+  assert.equal(removeExercise(session, 0), true)
+  assert.equal(session.items[session.index], current)
+  assert.equal(completed(session).length, 1)
+  assert.equal(removeExercise(session, 0), true)
+  assert.equal(session.items[session.index], next)
+  assert.equal(completed(session).length, 0)
+  session.index = 2
+  assert.equal(removeExercise(session, 2), true)
+  assert.equal(session.index, 1)
+  assert.equal(removeExercise(session, 1), true)
+  assert.equal(removeExercise(session, 0), false)
+  assert.equal(session.index, 0)
+  assert.deepEqual(session.items, [next])
+  assert.equal(sets(plan), 20)
 })
 
 test('session set count stays within server limits and matches saved rows', () => {

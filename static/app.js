@@ -32,6 +32,9 @@ import {
   scheduled,
   awards,
   begin,
+  addExercise,
+  removeExercise,
+  reorderExercise,
   elapsed,
   clock,
 } from './model.js'
@@ -299,6 +302,7 @@ function render() {
       : '') +
     { home, calendar, library, trophies, training }[page]()
   if (page === 'library') showGrid()
+  if (page === 'training') sortableRows($('#training-rows'), document.scrollingElement, moveTrainingExercise)
   tick()
 }
 function home() {
@@ -749,6 +753,10 @@ function pickerOptions(q = '') {
       .join('')
   )
 }
+function exercisePicker(label, action = '') {
+  return `<input type="search" placeholder="搜索中文、英文、器械或肌肉" id="picker-search" aria-label="${label}">
+    <div class="flex"><select id="picker" aria-label="选择动作" ${action ? '' : 'required'}>${pickerOptions()}</select>${action}</div>`
+}
 document.addEventListener('change', (e) => {
   if (e.target.id === 'opponent') {
     opponent = e.target.value
@@ -847,9 +855,8 @@ function editor(id, source) {
       ${Object.hasOwn(draft, 'end') ? `<label>结束日期（留空则持续重复）<input name="end" type="date" value="${esc(draft.end)}"></label>` : ''}
       <label>每周重复（可多选）</label><div class="days">${days.map((s, i) => `<label><input type="checkbox" value="${i}" ${draft.days.includes(i) ? 'checked' : ''}><b>${s}</b></label>`).join('')}</div>
       <div class="editrow"><small>动作</small><small>组数</small><small>次数</small></div>
-      <div id="rows"></div>
-      <input type="search" placeholder="搜索中文、英文、器械或肌肉" id="picker-search" aria-label="搜索计划动作">
-      <div class="flex"><select id="picker" aria-label="选择动作">${pickerOptions()}</select>${button('add', I('plus', 16) + '添加', 'outline')}</div>
+      <div id="rows" class="sortable"></div>
+      ${exercisePicker('搜索计划动作', button('add', I('plus', 16) + '添加', 'outline'))}
       <div class="between footer">${id ? button('delete:' + id, I('trash', 16) + '删除计划', 'danger') : '<span></span>'}<button class="primary">保存计划</button></div>
     </form>`,
     true,
@@ -876,6 +883,39 @@ function editRows() {
 function setRow(r, i) {
   return `<div class="setrow ${r.done ? 'checked' : ''}" data-idx="${i}"><b>${i + 1}</b>${number('kg', r.kg, 1500, 0, 0.01)}${number('reps', r.reps, 200)}${icon('check:' + i, 'check', '完成第' + (i + 1) + '组', 'round')}</div>`
 }
+function trainingRows(a) {
+  const editable = a.items.length > 1
+  return a.items.map((item, i) => {
+    const name = catalog[item.id].name
+    const progress = item.rows.filter(r => r.done).length + ' / ' + item.sets
+    return `<div class="training-row">
+      ${editable ? '<span class="exercise-name" title="拖动排序">' + I('grip', 18) + '</span>' : ''}
+      ${button('jump:' + i, esc(name) + '<b>' + progress + '</b>', 'option' + (a.index === i ? ' accent' : ''))}
+      ${i ? icon('raiseTraining:' + i, 'up', '上移' + name, 'plain', 16) : ''}
+      ${editable ? icon('removeTraining:' + i, 'trash', '删除' + name, 'plain', 16) : ''}
+    </div>`
+  }).join('')
+}
+function refreshTrainingList() {
+  const a = state.active
+  $('#training-rows').innerHTML = trainingRows(a)
+  $('#position').textContent = (a.index + 1) + ' / ' + a.items.length
+  $('#training-nav').innerHTML = trainingNav(a)
+  updateChallenge()
+  tick()
+  save()
+}
+function moveTrainingExercise(from, to) {
+  if (!reorderExercise(state.active, from, to)) return
+  refreshTrainingList()
+  $('#training-rows').children[to].scrollIntoView({ block: 'nearest' })
+}
+function trainingNav(a) {
+  const last = a.index === a.items.length - 1
+  return `<div class="between footer">${a.index ? button('step:-1', '上一动作', 'outline') : '<span></span>'}
+    ${last ? button('finish', '结束训练', 'primary') : button('step:1', '下一动作' + I('right', 15), 'primary')}</div>
+    ${last ? '' : button('finish', '结束训练', 'full link')}`
+}
 function training() {
   const a = state.active,
     item = a.items[a.index],
@@ -893,7 +933,7 @@ function training() {
       ),
     ) +
     `<div class="layout training"><section class="card">
-    <div class="between">${title(x.name, x.en)}<b>${a.index + 1} / ${a.items.length}</b></div>${player(x)}</section>
+    <div class="between">${title(x.name, x.en)}<b id="position">${a.index + 1} / ${a.items.length}</b></div>${player(x)}</section>
     <aside><section class="card"><div class="between"><h2>逐组记录</h2><b id="count"></b></div>
       <div class="between weight-record">
         <span>${I('cup', 16)} 历史最高重量</span>
@@ -910,11 +950,13 @@ function training() {
           <button type="button" data-do="setCount:1" aria-label="增加一组" title="增加一组" ${item.sets === maxSets ? 'disabled' : ''}>${I('plus', 18)}</button>
         </div>
       </div>
-      <div class="between footer">${a.index ? button('step:-1', '上一动作', 'outline') : '<span></span>'}
-        ${a.index < a.items.length - 1 ? button('step:1', '下一动作' + I('right', 15), 'primary') : button('finish', '结束训练', 'primary')}</div>
-      ${a.index < a.items.length - 1 ? button('finish', '结束训练', 'full link') : ''}
+      <div id="training-nav">${trainingNav(a)}</div>
       ${button('discard', '放弃本次训练', 'danger full')}</section>
-      <section class="card"><h2>训练进度</h2>${a.items.map((s, i) => button('jump:' + i, esc(catalog[s.id].name) + '<b>' + s.rows.filter((r) => r.done).length + ' / ' + s.sets + '</b>', 'option' + (a.index === i ? ' accent' : ''))).join('')}</section>
+      <section class="card">
+        <div class="between"><h2>训练进度</h2>${button('addTraining', I('plus', 16) + '添加动作', 'minor')}</div>
+        <small class="training-hint"><span>拖动左侧六点排序，</span>调整仅限本次训练</small>
+        <div id="training-rows" class="sortable">${trainingRows(a)}</div>
+      </section>
     </aside></div>`
   )
 }
@@ -1000,6 +1042,16 @@ document.addEventListener('submit', (e) => {
     save('计划已保存')
     go('home')
   }
+  if (form.id === 'add-training') {
+    addExercise(state.active, {
+      id: Number($('#picker').value),
+      sets: Number(form.querySelector('[data-field=sets]').value),
+      reps: Number(form.querySelector('[data-field=reps]').value),
+    })
+    close()
+    refreshTrainingList()
+    $('#training-rows').lastElementChild.scrollIntoView({ block: 'nearest' })
+  }
   if (form.id === 'finish') {
     const previous = state.logs
     const before = awards(previous)
@@ -1070,7 +1122,7 @@ document.addEventListener('click', (e) => {
     a = state.active
   if (
     page === 'training' &&
-    ['check', 'finish', 'step', 'jump', 'setCount'].includes(act) &&
+    ['check', 'finish', 'step', 'jump', 'setCount', 'removeTraining', 'addTraining'].includes(act) &&
     $('.setrow input:invalid')
   ) {
     $('.setrow input:invalid').reportValidity()
@@ -1331,6 +1383,34 @@ document.addEventListener('click', (e) => {
       tick()
       save()
       break
+    case 'addTraining':
+      modal(`<h2>添加动作</h2><form id="add-training">
+        <small>添加到本次训练末尾，原计划不变。</small>
+        ${exercisePicker('搜索训练动作')}
+        <div class="pair"><label>组数${number('sets', 3, maxSets)}</label><label>每组次数${number('reps', 12, 200)}</label></div>
+        <button class="primary full">添加到本次训练</button></form>`)
+      break
+    case 'raiseTraining':
+      moveTrainingExercise(id, id - 1)
+      $(id > 1 ? `[data-do="raiseTraining:${id - 1}"]` : '[data-do="jump:0"]').focus({ preventScroll: true })
+      break
+    case 'removeTraining': {
+      const item = a.items[id]
+      const done = item.rows.filter(r => r.done).length
+      confirmAction(`从本次训练中删除第 ${id + 1} 个动作「${catalog[item.id].name}」？该动作的全部记录将一并移除（已完成 ${done} / ${item.sets} 组）。原计划不变。`, 'removeTrainingNow:' + id)
+      break
+    }
+    case 'removeTrainingNow': {
+      close()
+      const removingCurrent = a.index === id
+      if (!removeExercise(a, id)) break
+      if (removingCurrent) {
+        save()
+        render()
+        scrollTo(0, 0)
+      } else refreshTrainingList()
+      break
+    }
     case 'setCount': {
       const item = a.items[a.index]
       const last = item.rows.at(-1)

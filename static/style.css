@@ -1285,9 +1285,46 @@ button.chosen {
   text-align: left;
   font-weight: 500;
 }
-.training .option {
+.training-hint {
+  margin: 6px 0 12px;
+}
+.training-hint:has(+ .sortable > :only-child) span {
+  display: none;
+}
+.training-row {
+  display: flex;
+  align-items: center;
+}
+.training-row + .training-row {
+  border-top: 1px solid var(--line);
+}
+.training-row .exercise-name,
+.training-row .plain {
+  flex: 0 0 36px;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--muted);
+}
+.training-row .exercise-name {
+  margin-left: -8px;
+}
+.training-row .plain:last-child {
+  margin-right: -8px;
+}
+.training-row .plain:hover {
+  color: var(--accent);
+}
+.training-row .option {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 4px 8px 0;
   font-size: 14px;
   overflow-wrap: anywhere;
+}
+.training-row:first-child:not(:only-child) .option {
+  margin-right: 36px;
 }
 .training .option b,
 .training .between > b {
@@ -1500,7 +1537,7 @@ textarea {
 .editrow small:not(:first-child) {
   text-align: center;
 }
-#rows {
+.sortable {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   position: relative;
@@ -1529,13 +1566,13 @@ textarea {
 .dragging .exercise-name svg {
   color: var(--accent);
 }
-#rows .dragging {
+.sortable .dragging {
   z-index: 1;
   background: white;
   border-radius: 8px;
   box-shadow: 0 0 0 4px white, 0 0 0 5px var(--accent), 0 6px 18px #10121626;
 }
-#rows:has(.dragging) .exercise-name {
+.sortable:has(.dragging) .exercise-name {
   cursor: grabbing;
 }
 .plain {

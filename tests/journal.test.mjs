@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { begin, initial, newPlan, planTemplates } from '../static/model.js'
+import { begin, initial, newPlan, planTemplates, reorderExercise } from '../static/model.js'
 import { mergeTraining, putJournal } from '../static/journal.js'
 
 function training() {
@@ -69,6 +69,16 @@ test('two different weights require a choice and never silently overwrite the re
   target[key] = mine
   assert.equal(merged.active.items[0].rows[0].kg, 20)
   assert.equal(remote.active.items[0].rows[0].kg, 30)
+})
+
+test('never merge rows by position after swapping two copies of the same exercise', () => {
+  const base = training()
+  base.active.items[1] = structuredClone(base.active.items[0])
+  const local = structuredClone(base), remote = structuredClone(base)
+  local.active.items[0].rows[0].kg = 20
+  reorderExercise(remote.active, 0, 1)
+  assert.equal(mergeTraining(base, local, remote), null)
+  assert.equal(mergeTraining(base, remote, local), null)
 })
 
 test('never resurrect a finished session or merge mismatched workouts and layouts', () => {
